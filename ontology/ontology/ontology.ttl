@@ -1,0 +1,3079 @@
+@prefix : <http://w3id.org/devops-infra/server#> .
+@prefix BBO: <https://www.irit.fr/recherches/MELODI/ontologies/BBO#> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix bot: <https://w3id.org/bot#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix default1: <http://w3id.org/devops-infra/data-center#> .
+@prefix devopscore: <http://w3id.org/devops-infra/core#> .
+@prefix devopsprod: <http://w3id.org/devops-infra/product#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix folio: <http://IBCNServices.github.io/Folio-Ontology/Folio.owl#> .
+@prefix gn: <https://www.geonames.org/ontology#> .
+@prefix log: <https://w3id.org/sepses/ns/log#> .
+@prefix noria: <https://w3id.org/noria/ontology/> .
+@prefix observable: <https://unifiedcyberontology.org/ontology/uco/observable#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pep: <https://w3id.org/pep/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix seas: <https://w3id.org/seas/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix uco-vuln: <https://unifiedcyberontology.org/ontology/uco/vulnerability#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix vmkg: <https://w3id.org/vmkg/ontology/> .
+@prefix voaf: <http://purl.org/vocommons/voaf#> .
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+@prefix wgs84_pos: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dc:creator a owl:AnnotationProperty .
+
+dc:identifier a owl:AnnotationProperty .
+
+dc:title a owl:AnnotationProperty .
+
+dcterms:hasFormat a owl:AnnotationProperty .
+
+dcterms:issued a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+
+devopscore:createTime a owl:DatatypeProperty .
+
+devopscore:updateTime a owl:DatatypeProperty .
+
+default1:connectionType a owl:ObjectProperty ;
+    rdfs:label "connection type"@en ;
+    rdfs:comment "The type of connection established to a Data Center. It can be MSTP (Multiple Spanning Tree Protocol), IPSecVPN, etc."@en ;
+    rdfs:domain default1:DataCenterConnection ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <http://w3id.org/devops-infra/kos/connection-type> ;
+                        owl:onProperty skos:inScheme ] ) ] .
+
+default1:inDataCenter a owl:ObjectProperty ;
+    rdfs:label "in data center"@en ;
+    rdfs:comment "Property used to indicate that a resource (e.g., a Server) is running or located in a data center"@en,
+        "Property used to relate any Resource (e.g, a Sever) with the Data Center where it is hosted"@en ;
+    rdfs:range default1:DataCenter .
+
+default1:supports a owl:ObjectProperty ;
+    rdfs:label "supports"@en ;
+    rdfs:comment "The Data Center may support specific resource requirements or capacity"@en ;
+    rdfs:domain default1:DataCenter .
+
+<http://w3id.org/devops-infra/hardware#Frame> a owl:Class .
+
+<http://w3id.org/devops-infra/organisation#site> a owl:ObjectProperty .
+
+<http://w3id.org/devops-infra/organisation#tenant> a owl:ObjectProperty .
+
+:AutoExpandHostConfig a owl:Class ;
+    rdfs:label "Auto Expand Host Configuration"@en ;
+    rdfs:comment "A configuration for a Service Module to automatically expand when required"@en ;
+    rdfs:subClassOf :HostConfiguration .
+
+:AutoScalingHostConfig a owl:Class ;
+    rdfs:label "Auto Scaling Host Configuration"@en ;
+    rdfs:comment "A configuration for a Microservice to automatically expand and scale up when required"@en ;
+    rdfs:subClassOf :HostConfiguration .
+
+:BareMetalServer a owl:Class ;
+    rdfs:label "Bare-metal Server"@en ;
+    rdfs:comment "A bare-metal server is a computer server that hosts one tenant, or consumer, only. The term is used for distinguishing between servers that can host multiple tenants and which utilize virtualisation and cloud hosting. Such servers are used by a single consumer and are not shared between consumers. Each server may run any amount of work for a user, or have multiple simultaneous users, but they are dedicated entirely to the entity who is renting them. Unlike servers in a data centre, they are not being shared between multiple customers."@en ;
+    rdfs:subClassOf :PhysicalServer .
+
+:ServerLoadBalancer a owl:Class ;
+    rdfs:label "Server Load Balancer"@en ;
+    rdfs:comment "A Server Load Balancer (SLB) distributes high traffic sites among several servers using a network-based hardware or software-defined appliance. Server load balancers intercept traffic for a website and reroute that traffic to servers"@en ;
+    rdfs:subClassOf devopscore:Resource .
+
+:assignmentTime a owl:DatatypeProperty ;
+    rdfs:label "Time when the server was assigned"@en,
+        "assignment time"@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:availabilityZone a owl:DatatypeProperty ;
+    rdfs:label "availability zone"@en ;
+    rdfs:comment """The availability zone for which a Virtual Server. Typical values correspond to large regions where services are offered, such as China, North America, Europe, etc.
+This may be converted in the future into a SKOS thesaurus or the property may be converted into an object property whose range is a Zone."""@en ;
+    rdfs:domain :VirtualServer ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:cpu a owl:DatatypeProperty ;
+    rdfs:label "CPU"@en,
+        "The type of CPU of a Server"@en ;
+    rdfs:domain :Server ;
+    rdfs:range xsd:string .
+
+:expireTime a owl:DatatypeProperty ;
+    rdfs:label "expire time"@en ;
+    rdfs:comment "This property identifies the time when an account or its password expires"@en ;
+    rdfs:domain :Account ;
+    rdfs:range xsd:dateTime .
+
+:host a owl:DatatypeProperty ;
+    rdfs:label "host"@en ;
+    rdfs:comment "Property used to determine if a physical server is acting as a host of other servers or not."@en ;
+    rdfs:domain :PhysicalServer ;
+    rdfs:range xsd:boolean ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:hostName a owl:DatatypeProperty ;
+    rdfs:label "host name"@en ;
+    rdfs:comment "Name of the host"@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:hostedIn a owl:ObjectProperty ;
+    rdfs:label "hosted In"@en ;
+    rdfs:comment "A Virtual Server is hosted in a Physical Server"@en ;
+    rdfs:domain :VirtualServer ;
+    rdfs:range :PhysicalServer ;
+    rdfs:subPropertyOf devopscore:dependsOn ;
+    owl:inverseOf :hosts .
+
+:ip a owl:DatatypeProperty ;
+    rdfs:label "IP"@en ;
+    rdfs:comment "IP address where a microservice instance, or a server, or any other element, is running"@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:ipv6 a owl:DatatypeProperty ;
+    rdfs:label "ipv6"@en ;
+    rdfs:comment "ipv6 address where a server, microservice, etc., is running" ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:kernel a owl:DatatypeProperty ;
+    rdfs:label "kernel"@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:macName a owl:DatatypeProperty ;
+    rdfs:domain :Server ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:mainMac a owl:DatatypeProperty ;
+    rdfs:label "main MAC"@en ;
+    rdfs:comment "Main MAC address of a server"@en ;
+    rdfs:domain :Server ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:monitorStatus a owl:DatatypeProperty ;
+    rdfs:label "monitor status"@en ;
+    rdfs:comment "Status of the server"@en ;
+    rdfs:domain :Server ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:netInterface a owl:DatatypeProperty ;
+    rdfs:label "net interface"@en ;
+    rdfs:comment "Network interface"@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:operatingSystem a owl:DatatypeProperty ;
+    rdfs:label "operating system"@en ;
+    rdfs:comment "Operating System installed in a server"@en ;
+    rdfs:domain :Server ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:price a owl:DatatypeProperty ;
+    rdfs:label "price"@en ;
+    rdfs:comment "Price of a Host Flavor"@en ;
+    rdfs:domain :HostFlavor .
+
+:resourceType a owl:DatatypeProperty ;
+    rdfs:label "resource type"@en ;
+    rdfs:comment "The type of resource in the server (for example, idc_pm, idc_pm_xenhost)"@en ;
+    rdfs:domain :Server ;
+    rdfs:range xsd:string .
+
+:serialNumber a owl:DatatypeProperty ;
+    rdfs:label "serial number",
+        "The serial number of the machine corresponding to a Physical Server, as assigned by the corresponding vendor"@en ;
+    rdfs:domain :PhysicalServer ;
+    rdfs:range xsd:string .
+
+:username a owl:DatatypeProperty ;
+    rdfs:label "username"@en ;
+    rdfs:comment "The username for an account"@en ;
+    rdfs:domain :Account ;
+    rdfs:range xsd:string .
+
+noria:AnomalyPattern a owl:Class ;
+    rdfs:label "AnomalyPattern" ;
+    rdfs:comment "An abstract class for grouping observables and events that, when satisfied by the existence of some instance/value, represents the occurrence of a (complex) fault/failure mode."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf folio:FailureMode,
+        noria:ProceduralObject ;
+    vs:term_status "unstable" ;
+    skos:changeNote """Changes in v0.2:
+- Renamed AnomalyPattern from AnomalyMode.
+- Adding rdfs:subClassOf folio:FailureMode.
+""" .
+
+noria:CorporateUserIdentifier a owl:Class ;
+    rdfs:label "CUid" ;
+    rdfs:comment """The Corporate User Identifier (CUid) is the unique identifier of a Person as a member of Organization (i.e. an Employee). It is also the main account of this Person for connecting to the organization's IT resources, including to its personal computer (PC).
+
+Alignment:
+- *FOAF*:
+  - The `foaf:accountName` allows for asserting the login identifier of an instance of this class.
+  - The `foaf:holdsAccount` property allows for relating an employee entity to an instance of this class.
+- *UCO*:
+  - A CUid is equivalent to a `observable:UserAccount`.
+  - The `observable:accountLogin` and `observable:accountIdentifier` can be used in parallel to `foaf:accountName` for asserting the the login identifier.
+  - The Person (`foaf:Agent`) holding this CUid is also a `observable:Contact`.
+"""@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf foaf:OnlineAccount,
+        observable:UserAccount ;
+    vs:term_status "stable" ;
+    skos:changeNote """Change in v0.2:
+- alignment with foaf of the previously available noria:employeeId property.""" .
+
+noria:DocumentAttachment a owl:Class ;
+    rdfs:label "DocumentAttachment" ;
+    rdfs:comment """A file attachment.
+
+Alignment:
+- *DCMI*: from the DCMI Abstract Model perspective, a DocumentAttachment is a described resource, hence DC terms apply:
+  - troubleTicketAttachmentForTicket <=> http://purl.org/dc/terms/isPartOf : The TroubleTicket this file is part of.
+  - changeRequestAttachment <=> http://purl.org/dc/terms/isPartOf : The TroubleTicket this file is part of.
+- *BBO*: a DocumentAttachment is a DocumentResource in the sense that it is the result of the Incident Management Process (IMP) or Change Management Process (CMP) and can be used as an input for another activity. From the BPMN 2.0 perspective, a DocumentAttachment is a DataObject.
+    """@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf noria:DynamicElement,
+        BBO:DocumentResource ;
+    vs:term_status "unstable" ;
+    skos:example "Picture of broken device, scanning of a bill or charge, network diagram, operation plan, location map." .
+
+noria:Room a owl:Class ;
+    rdfs:label "Room" ;
+    rdfs:comment """A part of the physical world or a virtual world whose 3D spatial extent is bounded actually or theoretically, and provides for certain functions within the zone it is contained in.
+
+Alignment:
+- *BOT*: A Room is a specialization of a `bot:Space` for common sense understanding.
+"""@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:seeAlso bot:Space ;
+    rdfs:subClassOf bot:Space ;
+    vs:term_status "stable" ;
+    skos:example "Server room 314"@en,
+        "SALLE STOCKAGE RESEAU 314"@fr .
+
+noria:StructuralObservable a owl:Class ;
+    rdfs:label "StructuralObservable"@en ;
+    rdfs:comment "An abstract class for ICT systems's properties that should be defined as classes for extended description capability."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf noria:Property ;
+    vs:term_status "unstable" ;
+    skos:example "Time context of the observable value"@en .
+
+noria:actionCorrelatedOperationPlan a owl:ObjectProperty ;
+    rdfs:label "actionCorrelatedOperationPlan" ;
+    rdfs:comment "The Operation Plan (procedure) guiding the execution of the given Action."@en ;
+    rdfs:domain noria:ChangeAction,
+        noria:CorrectiveMaintenanceAction ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:OperationPlan ;
+    rdfs:subPropertyOf pep:usedProcedure ;
+    vs:term_status "unstable" .
+
+noria:agentInstructions a owl:DatatypeProperty ;
+    rdfs:label "agentInstructions" ;
+    rdfs:comment "Instructions for involving the Agent (Team, Group, Employee)."@en ;
+    rdfs:domain foaf:Agent ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:string ;
+    vs:term_status "stable" ;
+    skos:changeNote """Change in v0.2:
+- rdfs:domain moved from noria:Employee to foaf:Agent.
+- name and label moved from teamInstructions to agentInstructions.
+- adding rdfs:subPropertyOf observable:contactNote.
+""" ;
+    skos:example "Use the Ticketing system + hotline phone number for national L2 and L3 issues."@en .
+
+noria:agentManagesResource a owl:ObjectProperty ;
+    rdfs:label "agentManagesResource" ;
+    rdfs:comment """The Network Element (IT Resource) the Agent is responsible of (supervises).
+
+Alignment:
+- *FOAF*: A team may be interested into following the state of some resources, hence this property is semantically akin to `foaf:topic_interest`.
+"""@en ;
+    rdfs:domain foaf:Agent ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf foaf:topic_interest ;
+    owl:inverseOf noria:resourceManagedBy ;
+    vs:term_status "stable" ;
+    skos:changeNote """Change in v0.2:
+- rdfs:domain moved from noria:Employee to foaf:Agent.
+- name and label moved from teamManagesResource to agentManagesResource.
+- Removing rdfs:range noria:Resource for noria:Resource and noria:NetworkLink compatibility.""" .
+
+noria:agentPreferredContactMethod a owl:ObjectProperty ;
+    rdfs:label "agentPreferredContactMethod" ;
+    rdfs:comment "The preferred contact method to reach the Agent (Team, Group, Employee)."@en ;
+    rdfs:domain foaf:Agent ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/org/agent-contact-method> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    vs:term_status "stable" ;
+    skos:changeNote """Change in v0.2:
+- rdfs:domain moved from noria:Employee to foaf:Agent.
+- name and label moved from employeePreferredContactMethod to agentPreferredContactMethod.
+- adding rdfs:subPropertyOf observable:contactNote.
+""" ;
+    skos:example "Phone, e-mail"@en .
+
+noria:agentWorkingHours a owl:DatatypeProperty ;
+    rdfs:label "agentWorkingHours" ;
+    rdfs:comment "The Working Hours for reaching the Agent (Team, Employee, etc.)."@en ;
+    rdfs:domain foaf:Agent ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:string ;
+    vs:term_status "unstable" ;
+    skos:changeNote """Change in v0.2:
+- rdfs:domain moved from noria:Employee to foaf:Agent.
+- name and label moved from teamWorkingHours to agentWorkingHours.""" ;
+    skos:example "8:00 am - 12:00 am / 1:00 pm - 5:30 pm (Mon --> Fri)"@en,
+        "8H-12H/13H-17H30 (lun --> ven)"@fr .
+
+noria:alarmMitigatedBy a owl:ObjectProperty ;
+    rdfs:label "alarmMitigatedBy" ;
+    rdfs:comment """The ProcedureExecutionContainer (i.e. the set of Procedure Execution(s)) that led to clear the alarm and/or solve the issue.
+
+This allows, for example, the timely reporting of changing conditions prevalent at the time of the alarm."""@en ;
+    rdfs:domain noria:EventRecord ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range pep:ProcedureExecutionContainer ;
+    vs:term_status "stable" ;
+    skos:example """ProcedureExecutionContainer(x)
+    .ldp:member EventRecord(y)
+        .hasCommand='ip address 10.1.5.1 255.255.255.0'
+        .hasResult='SYS-5-CONFIG_I: Configured from console by vty2 (10.34.195.36)'
+""" .
+
+noria:alarmMonitoredAttribute a owl:ObjectProperty ;
+    rdfs:label "alarmMonitoredAttribute" ;
+    rdfs:comment """The Monitored attributes parameter, when present, defines one or more attributes of the managed object and their corresponding values at the time of the alarm.
+Managed object definers may specify the set of attributes which are of interest, if any.
+This allows, for example, the timely reporting of changing conditions prevalent at the time of the alarm.
+"""@en ;
+    rdfs:domain noria:EventRecord ;
+    rdfs:isDefinedBy noria:,
+        <https://www.itu.int/ITU-T/formal-language/itu-t/x/x721/1992/x721.html#-monitoredAttributes>,
+        <https://www.itu.int/rec/T-REC-X.733-199202-I/> ;
+    vs:term_status "unstable" .
+
+noria:alarmProposedRepairAction a owl:ObjectProperty ;
+    rdfs:label "alarmProposedRepairAction" ;
+    rdfs:comment """This parameter, when present, is used if the cause is known and the system being managed can suggest one or more solutions.
+This parameter is a set of possibilities specified by the object class definer.
+"""@en ;
+    rdfs:domain noria:EventRecord ;
+    rdfs:isDefinedBy noria:,
+        <https://www.itu.int/ITU-T/formal-language/itu-t/x/x721/1992/x721.html#-proposedRepairActions>,
+        <https://www.itu.int/rec/T-REC-X.733-199202-I/> ;
+    rdfs:range pep:Procedure ;
+    vs:term_status "stable" ;
+    skos:example "Switch to standby equipment, retry to connect, replace media, etc."@en .
+
+noria:alarmSeverity a owl:ObjectProperty ;
+    rdfs:label "alarmSeverity" ;
+    rdfs:comment "Indication of how it is perceived that the capability of the managed object has been affected, or how serious are the service affecting conditions (including for security alarms)."@en ;
+    rdfs:domain noria:EventRecord ;
+    rdfs:isDefinedBy noria:,
+        <https://www.itu.int/ITU-T/formal-language/itu-t/x/x721/1992/x721.html#-perceivedSeverity>,
+        <https://www.itu.int/ITU-T/formal-language/itu-t/x/x721/1992/x721.html#-securityAlarmSeverity>,
+        <https://www.itu.int/rec/T-REC-X.733-199202-I/> ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/Notification/Severity/PerceivedSeverity> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf folio:hasCriticality,
+        dcterms:type ;
+    vs:term_status "stable" ;
+    skos:changeNote """Changes in v0.2:
+- Changed owl:hasValue restriction to <Notification/Severity/PerceivedSeverity> in place of <Notification/PerceivedSeverity>.
+- Adding rdfs:subPropertyOf dcterms:type.
+- Adding rdfs:subPropertyOf folio:hasCriticality.
+- Merging the noria:securityAlarmSeverity.
+""" ;
+    skos:example "Critical, Major, Minor, Warning."@en .
+
+noria:applicationBusinessImportance a owl:ObjectProperty ;
+    rdfs:label "applicationBusinessImportance" ;
+    rdfs:comment "The importance of the Application from the business impact perspective for risk assessment analysis and incident management prioritization."@en ;
+    rdfs:domain noria:Application ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/application/business-importance> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    vs:term_status "unstable" ;
+    skos:changeNote "Introduced in v0.2" .
+
+noria:applicationFunctionalDomain a owl:DatatypeProperty ;
+    rdfs:label "applicationFunctionalDomain" ;
+    rdfs:comment """The functional domain of the Application for describing the organization’s activities from a system point of view.
+
+Alignment:
+- *tmforum*: the `noria:applicationFunctionalDomain` is equivalent to the *Domain* concept of the ODA Functional Framework.
+"""@en ;
+    rdfs:domain noria:Application ;
+    rdfs:isDefinedBy noria:,
+        <https://www.tmforum.org/oda/information-systems/information-framework-sid/> ;
+    vs:term_status "unstable" ;
+    skos:changeNote "Introduced in v0.2" ;
+    skos:example """- Market and Customer Relationship Management domain
+- Service Development, Management and Operations
+- Resource Development, Management and Operations""" .
+
+noria:applicationFunctionalSubDomain a owl:DatatypeProperty ;
+    rdfs:label "applicationFunctionalSubDomain" ;
+    rdfs:comment """The functional sub-domain of the Application for describing the organization’s activities from a system point of view.
+
+Alignment:
+- *tmforum*: the `noria:applicationFunctionalSubDomain` is equivalent to *Aggregate Business Entities* (ABEs) and *Business Entities* (BEs) of the ODA Functional Framework.
+"""@en ;
+    rdfs:domain noria:Application ;
+    rdfs:isDefinedBy noria:,
+        <https://www.tmforum.org/oda/information-systems/information-framework-sid/> ;
+    vs:term_status "unstable" ;
+    skos:changeNote "Introduced in v0.2" ;
+    skos:example """- Human Resource Management
+- Offer and Product Operational Analysis
+- Resource Repository Management""" .
+
+noria:applicationModelIdentifier a owl:DatatypeProperty ;
+    rdfs:label "applicationModelIdentifier" ;
+    rdfs:comment "Application model code."@en ;
+    rdfs:domain noria:Application ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:identifier ;
+    vs:term_status "stable" .
+
+noria:applicationModuleAdministrationLeader a owl:ObjectProperty ;
+    rdfs:label "applicationModuleAdministrationLeader" ;
+    rdfs:comment "Administration leader."@en,
+        "Responsable de l'entité exploitante."@fr ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range foaf:Agent ;
+    rdfs:subPropertyOf noria:applicationModuleRelatedParty ;
+    vs:term_status "unstable" ;
+    skos:changeNote """Changes in v0.2:
+- rdfs:range foaf:Agent in place of noria:Employee.
+""" .
+
+noria:applicationModuleAdministrationTeam a owl:ObjectProperty ;
+    rdfs:label "applicationModuleAdministrationTeam" ;
+    rdfs:comment "Administration team."@en,
+        "Entité exploitante."@fr ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range org:OrganizationalUnit ;
+    rdfs:subPropertyOf noria:applicationModuleRelatedParty ;
+    vs:term_status "unstable" ;
+    skos:changeNote """Changes in v0.2:
+- rdfs:range org:OrganizationalUnit in place of noria:Team.
+""" .
+
+noria:applicationModuleHotlineEnabled a owl:DatatypeProperty ;
+    rdfs:label "applicationModuleHotlineEnabled" ;
+    rdfs:comment "Hotline enabled for issues on a given ApplicationModule."@en,
+        "Possibilité d'appel de l'astreinte applicative."@fr ;
+    rdfs:domain noria:ApplicationModule ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:boolean ;
+    vs:term_status "unstable" .
+
+noria:applicationModuleHotlineGroup a owl:ObjectProperty ;
+    rdfs:label "applicationModuleHotlineGroup" ;
+    rdfs:comment "Hotline team."@en,
+        "Equipe d'astreinte applicative."@fr ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range org:OrganizationalUnit ;
+    rdfs:subPropertyOf noria:applicationModuleRelatedParty ;
+    vs:term_status "unstable" ;
+    skos:changeNote """Changes in v0.2:
+- rdfs:range org:OrganizationalUnit in place of noria:Team.
+""" .
+
+noria:applicationModuleIdentifier a owl:DatatypeProperty ;
+    rdfs:label "applicationModuleIdentifier"@en ;
+    rdfs:comment "Application module code."@en ;
+    rdfs:domain noria:ApplicationModule ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:identifier ;
+    vs:term_status "stable" .
+
+noria:applicationModuleName a owl:DatatypeProperty ;
+    rdfs:label "applicationModuleName" ;
+    rdfs:comment "The name of the Application module."@en ;
+    rdfs:domain noria:ApplicationModule ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf noria:functionalElementDistinguishedName ;
+    vs:term_status "stable" ;
+    skos:example """CONCAT(
+    Application().applicationModelIdentifier(),
+    "_",
+    ApplicationModule().applicationModuleIdentifier()
+)"""@en .
+
+noria:applicationModuleOf a owl:ObjectProperty ;
+    rdfs:label "applicationModuleOf" ;
+    rdfs:comment "A child/parent relationship between a specific and managed instance of an Application (i.e. an Application Module) and the Application."@en ;
+    rdfs:domain noria:ApplicationModule ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf seas:subSystemOf ;
+    vs:term_status "stable" .
+
+noria:applicationModuleSlaLevel a owl:ObjectProperty ;
+    rdfs:label "applicationModuleSlaLevel" ;
+    rdfs:comment "SLA level."@en,
+        "Niveau de service."@fr ;
+    rdfs:domain noria:ApplicationModule ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/application/sla-level> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    vs:term_status "unstable" .
+
+noria:applicationModuleSlaLevelDate a owl:DatatypeProperty ;
+    rdfs:label "applicationModuleSlaLevelDate" ;
+    rdfs:comment "SLA Level date, the date at which the SLA Level has been set or updated."@en,
+        "Date du Niveau de service."@fr ;
+    rdfs:domain noria:ApplicationModule ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf time:inXSDDateTimeStamp ;
+    vs:term_status "unstable" .
+
+noria:applicationModuleStatus a owl:ObjectProperty ;
+    rdfs:label "applicationModuleStatus" ;
+    rdfs:comment "Status of the Application Module."@en,
+        "Etat de service du Module Applicatif."@fr ;
+    rdfs:domain noria:ApplicationModule ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/application/status> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    vs:term_status "unstable" ;
+    skos:example "In Production"@en,
+        "En Production"@fr .
+
+noria:applicationModuleSupportGroup a owl:ObjectProperty ;
+    rdfs:label "applicationModuleSupportGroup" ;
+    rdfs:comment "Level 1 support team."@en,
+        "Entité support: Point d'Entrée Interface Technique (PEIT) - Exploitant N1."@fr ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range org:OrganizationalUnit ;
+    vs:term_status "unstable" ;
+    skos:changeNote """Changes in v0.2:
+- rdfs:range org:OrganizationalUnit in place of noria:Team.
+""" .
+
+noria:applicationModuleSupportLeader a owl:ObjectProperty ;
+    rdfs:label "applicationModuleSupportLeader" ;
+    rdfs:comment "Support leader."@en,
+        "Responsable de l'entité support."@fr ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range foaf:Agent ;
+    rdfs:subPropertyOf noria:applicationModuleRelatedParty ;
+    vs:term_status "unstable" ;
+    skos:changeNote """Changes in v0.2:
+- rdfs:range foaf:Agent in place of noria:Employee.
+""" .
+
+noria:applicationModuleSupportTeam a owl:ObjectProperty ;
+    rdfs:label "applicationModuleSupportTeam" ;
+    rdfs:comment "Level 2 Support Team."@en,
+        "Entité support : Soutien Applicatif Technique (SAT) - Exploitant N2."@fr ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range org:OrganizationalUnit ;
+    rdfs:subPropertyOf noria:applicationModuleRelatedParty ;
+    vs:term_status "unstable" ;
+    skos:changeNote """Changes in v0.2:
+- rdfs:range org:OrganizationalUnit in place of noria:Team.
+""" .
+
+noria:applicationNumericalIdentifier a owl:DatatypeProperty ;
+    rdfs:label "applicationNumericalIdentifier" ;
+    rdfs:comment "Application numerical identifier, the numerical identifier of the Application within the Information System."@en ;
+    rdfs:domain noria:Application ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:int ;
+    rdfs:subPropertyOf dcterms:identifier ;
+    vs:term_status "unstable" .
+
+noria:applicationShortIdentifier a owl:DatatypeProperty ;
+    rdfs:label "applicationShortIdentifier" ;
+    rdfs:comment "Application short identifier, a short string identifier of Application within the Information System."@en ;
+    rdfs:domain noria:Application ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:identifier,
+        noria:functionalElementDistinguishedName ;
+    vs:term_status "stable" .
+
+noria:applicationType a owl:ObjectProperty ;
+    rdfs:label "applicationType" ;
+    rdfs:comment "The type of the Application."@en ;
+    rdfs:domain noria:Application ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/application/type> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "stable" .
+
+noria:changeRequestActorParty a owl:ObjectProperty ;
+    rdfs:label "changeRequestActorParty" ;
+    rdfs:comment "The actor of the Change Request."@en ;
+    rdfs:domain noria:ChangeRequest ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range foaf:Agent ;
+    rdfs:subPropertyOf dcterms:contributor,
+        noria:changeRequestRelatedParty ;
+    vs:term_status "stable" .
+
+noria:changeRequestActualEndTime a owl:DatatypeProperty ;
+    rdfs:label "changeRequestActualEndTime" ;
+    rdfs:comment "Date and time on which the Change Request implementation has been completed. It is displayed only after the Change Request implementation has been completed actually."@en ;
+    rdfs:domain noria:ChangeRequest ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dcterms:date ;
+    vs:term_status "stable" .
+
+noria:changeRequestActualStartTime a owl:DatatypeProperty ;
+    rdfs:label "changeRequestActualStartTime" ;
+    rdfs:comment "Date and time on which the Change Request implementation has started. It is displayed only after the Change Request implementation has started actually."@en ;
+    rdfs:domain noria:ChangeRequest ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dcterms:date ;
+    vs:term_status "stable" .
+
+noria:changeRequestCategory a owl:ObjectProperty ;
+    rdfs:label "changeRequestCategory" ;
+    rdfs:comment "Nature of the Change Request"@en ;
+    rdfs:domain noria:ChangeRequest ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/ChangeRequest/category> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "stable" ;
+    skos:example "Internal intervention, Third party intervention, Customer intervention, Change requested by customer"@en .
+
+noria:changeRequestChangeCause a owl:ObjectProperty ;
+    rdfs:label "changeRequestChangeCause" ;
+    rdfs:comment "Cause of (reason for) the Change Request."@en ;
+    rdfs:domain noria:ChangeRequest ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/ChangeRequest/cause> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "stable" ;
+    skos:example "Configuration, Preventative maintenance, Software upgrade, Network extension, etc."@en .
+
+noria:changeRequestImpact a owl:ObjectProperty ;
+    rdfs:label "changeRequestImpact" ;
+    rdfs:comment "Set of physical/logical entities on which the Change Request is carried-out."@en ;
+    rdfs:domain noria:ChangeRequest ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:Application,
+        noria:ApplicationModule,
+        noria:Resource,
+        noria:Service ;
+    rdfs:subPropertyOf dcterms:relation,
+        noria:eventRelatedElement ;
+    vs:term_status "stable" ;
+    skos:example "Resource(s), Application(s), Service(s)"@en .
+
+noria:changeRequestInitiatorParty a owl:ObjectProperty ;
+    rdfs:label "changeRequestInitiatorParty" ;
+    rdfs:comment "The agent initiating the Change Request."@en ;
+    rdfs:domain noria:ChangeRequest ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range foaf:Agent ;
+    rdfs:subPropertyOf dcterms:contributor,
+        noria:changeRequestRelatedParty ;
+    vs:term_status "stable" .
+
+noria:changeRequestIsRegulated a owl:DatatypeProperty ;
+    rdfs:label "changeRequestIsRegulated" ;
+    rdfs:comment "If *true*, the Change Request is subject to special regulations."@en ;
+    rdfs:domain noria:ChangeRequest ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:boolean ;
+    vs:term_status "unstable" .
+
+noria:changeRequestOutageDuration a owl:DatatypeProperty ;
+    rdfs:label "changeRequestOutageDuration" ;
+    rdfs:comment "Expected duration of the outage, if any involved by the Change Request type."@en ;
+    rdfs:domain noria:ChangeRequest ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:duration ;
+    rdfs:subPropertyOf dcterms:extent ;
+    vs:term_status "stable" .
+
+noria:changeRequestPilotParty a owl:ObjectProperty ;
+    rdfs:label "changeRequestPilotParty" ;
+    rdfs:comment "The pilot of the Change Request."@en ;
+    rdfs:domain noria:ChangeRequest ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range foaf:Agent ;
+    rdfs:subPropertyOf dcterms:contributor,
+        noria:changeRequestRelatedParty ;
+    vs:term_status "stable" .
+
+noria:changeRequestPlannedEndTime a owl:DatatypeProperty ;
+    rdfs:label "changeRequestPlannedEndTime" ;
+    rdfs:comment "Date and time on which is planned the end of the implementation of the Change Request. It is displayed only before the Change Request implementation is completed."@en ;
+    rdfs:domain noria:ChangeRequest ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dcterms:date ;
+    vs:term_status "stable" .
+
+noria:changeRequestPlannedStartTime a owl:DatatypeProperty ;
+    rdfs:label "changeRequestPlannedStartTime" ;
+    rdfs:comment "Date and time on which is planned the end of the implementation of the Change Request. It is displayed only before the Change Request implementation is completed."@en ;
+    rdfs:domain noria:ChangeRequest ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dcterms:date ;
+    vs:term_status "stable" .
+
+noria:changeRequestSpecification a owl:ObjectProperty ;
+    rdfs:label "changeRequestSpecification" ;
+    rdfs:comment "An item of the standard operation plan catalog for recurring activities."@en ;
+    rdfs:domain noria:ChangeRequest ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/ChangeRequest/specification> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "unstable" .
+
+noria:changeRequestStatusCurrent a owl:ObjectProperty ;
+    rdfs:label "changeRequestStatusCurrent" ;
+    rdfs:comment "The current status of the Change Request."@en ;
+    rdfs:domain noria:ChangeRequest ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/ChangeRequest/status> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    vs:term_status "stable" .
+
+noria:changeRequestType a owl:ObjectProperty ;
+    rdfs:label "changeRequestType" ;
+    rdfs:comment "The type of the request describes the a priori impact and risk level of the Change Request."@en ;
+    rdfs:domain noria:ChangeRequest ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/ChangeRequest/type> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "stable" .
+
+noria:clusterController a owl:ObjectProperty ;
+    rdfs:label "clusterController" ;
+    rdfs:comment "Relates a Resource that is part of a cluster with the cluster controller."@en ;
+    rdfs:domain noria:Resource ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:Resource ;
+    rdfs:subPropertyOf seas:subSystemOf ;
+    vs:term_status "unstable" ;
+    skos:changeNote "Introduced in v0.2" ;
+    skos:example "Resource(\"cluster-01\").clusterController(\"virtual-center-01\")" .
+
+noria:documentExternalId a owl:DatatypeProperty ;
+    rdfs:label "documentExternalId" ;
+    rdfs:comment "ID given by the requestor to facilitate the relationship set up and searches afterwards."@en ;
+    rdfs:domain noria:ChangeRequest,
+        noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:identifier ;
+    vs:term_status "stable" ;
+    skos:example "Customer reference, Identifier coming from an external system, etc."@en .
+
+noria:documentHRef a owl:DatatypeProperty ;
+    rdfs:label "documentHRef" ;
+    rdfs:comment "Hyperlink to the TroubleTicket or ChangeRequest entity in the originating information system."@en ;
+    rdfs:domain noria:ChangeRequest,
+        noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf dcterms:source ;
+    vs:term_status "stable" .
+
+noria:locatedAtLocus a owl:ObjectProperty ;
+    rdfs:label "locatedAtLocus" ;
+    rdfs:comment """A uniquely identified space of the Resource within a given Room.
+
+Alignment:
+- *UCO*: This property enables linking a concrete `Resource` instance to some location, hence it relates to `observable:location`.
+- *BOT*: This property is akin to the inverse of `bot:hasElement`.
+"""@en ;
+    rdfs:domain noria:Resource ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:Locus ;
+    rdfs:subPropertyOf observable:location ;
+    vs:term_status "unstable" ;
+    skos:changeNote """Changes in v0.2:
+- Adding rdfs:range noria:Locus.
+- Adding rdfs:subPropertyOf observable:location.
+""" ;
+    skos:example "Line: L, Column:6, in Room:Server room 314."@en,
+        "Ligne:L, Colonne:6, en Salle:SALLE STOCKAGE RESEAU 314."@fr .
+
+noria:locusLine a owl:DatatypeProperty ;
+    rdfs:label "locusLine" ;
+    rdfs:comment "The line identifier in a `noria:Room` for a Locus defined by Cartesian coordinates."@en ;
+    rdfs:domain noria:Locus ;
+    rdfs:isDefinedBy noria: ;
+    vs:term_status "unstable" ;
+    skos:changeNote "Addition in v0.2." ;
+    skos:example "Line:L, in Room:Server room 314."@en .
+
+noria:locusRow a owl:DatatypeProperty ;
+    rdfs:label "locusRow" ;
+    rdfs:comment "The row identifier in a `noria:Room` for a Locus defined by Cartesian coordinates."@en ;
+    rdfs:domain noria:Locus ;
+    rdfs:isDefinedBy noria: ;
+    vs:term_status "unstable" ;
+    skos:changeNote "Addition in v0.2." ;
+    skos:example "Column:6, in Room:Server room 314."@en .
+
+noria:logOriginatingAgent a owl:ObjectProperty ;
+    rdfs:label "logOriginatingAgent" ;
+    rdfs:comment "The Agent at the origin of the Log record whenever it represents some action carried out on the ICT system. This includes information about the service user associated with the service request that caused a security alarm."@en ;
+    rdfs:domain noria:EventRecord ;
+    rdfs:isDefinedBy noria:,
+        <https://www.itu.int/ITU-T/formal-language/itu-t/x/x721/1992/x721.html#-serviceUser>,
+        <https://www.itu.int/ITU-T/formal-language/itu-t/x/x721/1992/x721.html#-sourceIndicator> ;
+    rdfs:range foaf:Agent ;
+    rdfs:subPropertyOf dcterms:creator,
+        prov:wasAttributedTo,
+        noria:eventRelatedParty,
+        pep:madeBy ;
+    vs:term_status "stable" ;
+    skos:changeNote """Changes in v0.2:
+- rdfs:range foaf:Agent in place of rdfs:range noria:Employee.
+- Adding rdfs:subPropertyOf dcterms:creator.
+- Adding rdfs:subPropertyOf prov:wasAttributedTo.
+- Merging the noria:alarmServiceUser.
+""" ;
+    skos:example "A employee or maintenance bot that carried-out a change or corrective maintenance action. A service user that carried-out SQL Injection."@en .
+
+noria:logOriginatingManagedObject a owl:ObjectProperty ;
+    rdfs:label "logOriginatingManagedObject" ;
+    rdfs:comment "The Managed Object entity at the origin of the Log record. This includes information about the service provider associated with the service request that caused a security alarm."@en ;
+    rdfs:domain noria:EventRecord ;
+    rdfs:isDefinedBy noria:,
+        <https://www.itu.int/ITU-T/formal-language/itu-t/x/x721/1992/x721.html#-SecurityAlarmDetector>,
+        <https://www.itu.int/ITU-T/formal-language/itu-t/x/x721/1992/x721.html#-managedObjectInstance>,
+        <https://www.itu.int/ITU-T/formal-language/itu-t/x/x721/1992/x721.html#-serviceProvider>,
+        <https://www.itu.int/rec/T-REC-X.733-199202-I/> ;
+    rdfs:range noria:Application,
+        noria:Resource ;
+    rdfs:subPropertyOf folio:happenedAt,
+        dcterms:creator,
+        prov:wasAttributedTo,
+        noria:eventRelatedElement,
+        pep:madeBy,
+        log:hasSourceHost ;
+    vs:term_status "stable" ;
+    skos:changeNote """Changes in v0.2:
+- Adding rdfs:subPropertyOf dcterms:creator.
+- Adding rdfs:subPropertyOf prov:wasAttributedTo.
+- Adding rdfs:subPropertyOf folio:happenedAt.
+- Adding rdfs:subPropertyOf log:hasSourceHost.
+- Adding reference to ITU-T X721 SecurityAlarmDetector.
+- Adding reference to ITU-T X721 serviceProvider.
+- Merging the noria:serviceProvider.
+""" ;
+    skos:example "A named Resource, Application, Security Alarm Detector, etc."@en .
+
+noria:logOriginatingManagementSystem a owl:ObjectProperty ;
+    rdfs:label "logOriginatingManagementSystem" ;
+    rdfs:comment "The Management System that receives, processes and forwards the Log record."@en ;
+    rdfs:domain noria:EventRecord ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:Application ;
+    rdfs:subPropertyOf dcterms:creator,
+        prov:wasAttributedTo,
+        noria:eventRelatedElement ;
+    vs:term_status "stable" ;
+    skos:changeNote """Changes in v0.2:
+- Adding rdfs:subPropertyOf dcterms:creator.
+- Adding rdfs:subPropertyOf prov:wasAttributedTo.
+- Adding rdfs:subPropertyOf noria:eventRelatedElement.
+""" ;
+    skos:example "A named instance of Network Management System (NMS), Security Information and Event Monitoring system (SIEM), etc."@en .
+
+noria:logText a owl:DatatypeProperty ;
+    rdfs:label "logText" ;
+    rdfs:comment "Textual information describing the logged event." ;
+    rdfs:domain noria:EventRecord ;
+    rdfs:isDefinedBy noria:,
+        <https://www.itu.int/ITU-T/formal-language/itu-t/x/x721/1992/x721.html#-additionalText> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pep:hasSimpleResult,
+        log:msg ;
+    vs:term_status "stable" ;
+    skos:changeNote """Changes in v0.3:
+- Removed rdfs:subPropertyOf dcterms:title (useless and Widoco rendering issue).
+""" .
+
+noria:loggingTime a owl:DatatypeProperty ;
+    rdfs:label "loggingTime" ;
+    rdfs:comment "The Date on which the log record was created in the system." ;
+    rdfs:domain noria:EventRecord ;
+    rdfs:isDefinedBy noria:,
+        <https://www.itu.int/ITU-T/formal-language/itu-t/x/x721/1992/x721.html#-loggingTime> ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dcterms:created,
+        log:time ;
+    vs:term_status "stable" ;
+    skos:changeNote """Changes in v0.2:
+- Adding rdfs:subPropertyOf dcterms:created.
+- Adding rdfs:subPropertyOf log:time.
+""" .
+
+noria:networkInterfaceAdministrativeStatus a owl:ObjectProperty ;
+    rdfs:label "networkInterfaceAdministrativeStatus" ;
+    rdfs:comment "The administrative status of the Network Interface."@en ;
+    rdfs:domain noria:NetworkInterface ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/Resource/AdministrativeState> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf noria:structuralElementObservable ;
+    vs:term_status "stable" ;
+    skos:example "up, down" .
+
+noria:networkInterfaceConnects a owl:ObjectProperty ;
+    rdfs:label "networkInterfaceConnects" ;
+    rdfs:comment "The Network Link the Network Interface is attached-to."@en ;
+    rdfs:domain noria:NetworkInterface ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:NetworkLink ;
+    rdfs:subPropertyOf seas:connectsSystemAt ;
+    vs:term_status "stable" .
+
+noria:networkInterfaceDescription a owl:DatatypeProperty ;
+    rdfs:label "networkInterfaceDescription" ;
+    rdfs:comment "A human-readable/editable text that describes the network interface. The information included in the description depends on the capabilities of the Resource's operating system."@en ;
+    rdfs:domain noria:NetworkInterface ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:string ;
+    vs:term_status "stable" .
+
+noria:networkInterfaceLaserRxHighPowerWarningThreshold a owl:DatatypeProperty ;
+    rdfs:label "networkInterfaceLaserRxHighPowerWarningThreshold" ;
+    rdfs:comment "The high received power notification threshold."@en ;
+    rdfs:domain noria:NetworkInterface ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:int ;
+    rdfs:subPropertyOf noria:structuralElementObservableData ;
+    vs:term_status "unstable" .
+
+noria:networkInterfaceLaserRxLowPowerWarningThreshold a owl:DatatypeProperty ;
+    rdfs:label "networkInterfaceLaserRxLowPowerWarningThreshold" ;
+    rdfs:comment "The low received power notification threshold."@en ;
+    rdfs:domain noria:NetworkInterface ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:int ;
+    rdfs:subPropertyOf noria:structuralElementObservableData ;
+    vs:term_status "unstable" .
+
+noria:networkInterfaceLaserRxOpticalPower a owl:DatatypeProperty ;
+    rdfs:label "networkInterfaceLaserRxOpticalPower" ;
+    rdfs:comment "The received optical power measure of the Network Interface, in dBm."@en ;
+    rdfs:domain noria:NetworkInterface ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:int ;
+    rdfs:subPropertyOf noria:structuralElementObservableData ;
+    vs:term_status "unstable" ;
+    skos:example "Rx = -3.58 dBm" .
+
+noria:networkInterfaceLaserRxOpticalPowerAverage a owl:DatatypeProperty ;
+    rdfs:label "networkInterfaceLaserRxOpticalPowerAverage" ;
+    rdfs:comment "The average received optical power of the Network Interface, in dBm."@en ;
+    rdfs:domain noria:NetworkInterface ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:int ;
+    rdfs:subPropertyOf noria:structuralElementObservableData ;
+    vs:term_status "unstable" .
+
+noria:networkInterfaceLaserTxOpticalPower a owl:DatatypeProperty ;
+    rdfs:label "networkInterfaceLaserTxOpticalPower" ;
+    rdfs:comment "The emitted optical power measure of the Network Interface, in dBm."@en ;
+    rdfs:domain noria:NetworkInterface ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:int ;
+    rdfs:subPropertyOf noria:structuralElementObservableData ;
+    vs:term_status "unstable" ;
+    skos:example "Tx = -2.13 dBm" .
+
+noria:networkInterfaceOf a owl:ObjectProperty ;
+    rdfs:label "networkInterfaceOf" ;
+    rdfs:comment "The Resource the Network Interface is part-of."@en ;
+    rdfs:domain noria:NetworkInterface ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:Resource ;
+    rdfs:subPropertyOf seas:connectionPointOf ;
+    vs:term_status "stable" .
+
+noria:networkInterfaceOperationalStatus a owl:ObjectProperty ;
+    rdfs:label "networkInterfaceOperationalStatus" ;
+    rdfs:comment "The operational status of the Network Interface."@en ;
+    rdfs:domain noria:NetworkInterface ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/Resource/OperationalState> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf noria:structuralElementObservable ;
+    vs:term_status "stable" ;
+    skos:example "up, down" .
+
+noria:networkInterfaceRoutingPriorityMetric a owl:DatatypeProperty ;
+    rdfs:label "networkInterfaceRoutingPriorityMetric" ;
+    rdfs:comment "The metric value associated to the Network Interface for some routing protocol."@en ;
+    rdfs:domain noria:NetworkInterface ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:int ;
+    rdfs:subPropertyOf noria:structuralElementObservableData ;
+    vs:term_status "stable" ;
+    skos:example "IS-IS route priority=122" .
+
+noria:networkInterfaceType a owl:ObjectProperty ;
+    rdfs:label "networkInterfaceType" ;
+    rdfs:comment "The type of the Network Interface."@en ;
+    rdfs:domain noria:NetworkInterface ;
+    rdfs:isDefinedBy noria: ;
+    vs:term_status "unstable" ;
+    skos:example "physical, subinterface, virtual"@en .
+
+noria:networkLinkId a owl:DatatypeProperty ;
+    rdfs:label "networkLinkId" ;
+    rdfs:comment "The UID of the NetworkLink."@en ;
+    rdfs:domain noria:NetworkLink ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:identifier ;
+    vs:term_status "stable" .
+
+noria:networkLinkInstallationDate a owl:DatatypeProperty ;
+    rdfs:label "networkLinkInstallationDate" ;
+    rdfs:comment "The installation date of the NetworkLink."@en ;
+    rdfs:domain noria:NetworkLink ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:dateTime ;
+    vs:term_status "stable" .
+
+noria:networkLinkTerminationResourceDestination a owl:ObjectProperty ;
+    rdfs:label "networkLinkTerminationResourceDestination" ;
+    rdfs:comment "Link termination Resource, the Resource at the destination of a Network Link for a unidirectional link."@en ;
+    rdfs:domain noria:NetworkLink ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:Resource ;
+    rdfs:subPropertyOf noria:networkLinkTerminationResource ;
+    vs:term_status "unstable" .
+
+noria:networkLinkTerminationResourceOrigin a owl:ObjectProperty ;
+    rdfs:label "networkLinkTerminationResourceOrigin" ;
+    rdfs:comment "Link termination Resource, the Resource at the origin of a Network Link for a unidirectional link."@en ;
+    rdfs:domain noria:NetworkLink ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:Resource ;
+    rdfs:subPropertyOf noria:networkLinkTerminationResource ;
+    vs:term_status "unstable" .
+
+noria:networkLinkType a owl:DatatypeProperty ;
+    rdfs:label "networkLinkType" ;
+    rdfs:comment "A description of the type of the Network Link."@en ;
+    rdfs:domain noria:NetworkLink ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:string ;
+    vs:term_status "unstable" .
+
+noria:operationPlanPostCondition a owl:ObjectProperty ;
+    rdfs:label "operationPlanPostCondition" ;
+    rdfs:comment """The ActionPostCondition to check/that would be observed whenever the OperationPlan is carried out.
+
+Alignment:
+- *PEP*: OperationPlan (Procedures) may be linked to some description of the output, hence `operationPlanPostCondition` is a kind of `pep:hasOutput`.
+- *BBO*: From the BPMN perspective, the `operationPlanPostCondition` is the description of what should be observed to after the realization of a given Task, hence it is a kind of `BBO:has_completionCondition`.
+"""@en ;
+    rdfs:domain noria:OperationPlan ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:ActionPostCondition ;
+    rdfs:subPropertyOf pep:hasOutput,
+        BBO:has_completionCondition ;
+    vs:term_status "stable" ;
+    skos:changeNote """Change in v0.2:
+- Adding pep:hasOutput.
+- Adding rdfs:subPropertyOf BBO::has_completionCondition.
+""" .
+
+noria:operationPlanPreCondition a owl:ObjectProperty ;
+    rdfs:label "operationPlanPreCondition" ;
+    rdfs:comment """The ActionPreCondition to check/that would be checked whenever the OperationPlan will be executed/is executed.
+
+Alignment:
+- *PEP*: OperationPlan (Procedures) may be linked to some description of the input, hence `operationPlanPreCondition` is a kind of `pep:hasInput`.
+- *BBO*: From the BPMN perspective, the `operationPlanPreCondition` is the description of what may activate the realization of a given Task, hence it is a kind of `BBO:has_activationCondition`.
+"""@en ;
+    rdfs:domain noria:OperationPlan ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:ActionPreCondition ;
+    rdfs:subPropertyOf pep:hasInput,
+        BBO:has_activationCondition ;
+    vs:term_status "stable" ;
+    skos:changeNote """Change in v0.2:
+- Adding pep:hasInput.
+- Adding rdfs:subPropertyOf BBO::has_activationCondition.
+""" .
+
+noria:problemResponsibility a owl:ObjectProperty ;
+    rdfs:label "problemResponsibility"@en ;
+    rdfs:comment "The *final* area of responsibility identified for the incident."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/TroubleTicket/problemResponsibility> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:seeAlso noria:troubleTicketCause ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "stable" ;
+    skos:example "Customer, Managed access equipment on customer's premises, Managed backbone networks, Managed specific networks, Contract application-hosting services, Ill-defined, etc." .
+
+noria:productManufacturedBy a owl:ObjectProperty ;
+    rdfs:label "productManufacturedBy" ;
+    rdfs:comment "The Manufacturer of the Product Model."@en ;
+    rdfs:domain noria:ProductModel ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range org:Organization ;
+    vs:term_status "stable" ;
+    skos:changeNote """Change in v0.2:
+- property name and label changed from noria:manufacturedBy to noria:productManufacturedBy.
+- rdfs:range moved from noria:Manufacturer to org:Organization.
+""" .
+
+noria:resourceForApplication a owl:ObjectProperty ;
+    rdfs:label "resourceForApplication" ;
+    rdfs:comment "The Application this Resource is contributing to, whatever the Application type."@en ;
+    rdfs:domain noria:Resource ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:Application ;
+    rdfs:subPropertyOf seas:subSystemOf ;
+    vs:term_status "stable" ;
+    skos:example "Corporate Internet access Infrastructure, Clock synchronization Service"@en .
+
+noria:resourceHostName a owl:DatatypeProperty ;
+    rdfs:label "resourceHostName" ;
+    rdfs:comment "The hostname (nodename) of the Resource."@en ;
+    rdfs:domain noria:Resource ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:string ;
+    rdfs:seeAlso <https://en.wikipedia.org/wiki/Hostname> ;
+    rdfs:subPropertyOf dcterms:identifier,
+        observable:hostname,
+        noria:structuralElementDistinguishedName,
+        log:host ;
+    vs:term_status "stable" ;
+    skos:changeNote """Changes in v0.2:
+- Adding rdfs:subPropertyOf log:host.
+- Adding rdfs:subPropertyOf observable:hostname.
+""" .
+
+noria:resourceInstallationDate a owl:DatatypeProperty ;
+    rdfs:label "resourceInstallationDate" ;
+    rdfs:comment "The installation date of the Resource."@en ;
+    rdfs:domain noria:Resource ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:dateTime ;
+    vs:term_status "stable" .
+
+noria:resourceLogisticId a owl:DatatypeProperty ;
+    rdfs:label "resourceLogisticId" ;
+    rdfs:comment "The logistic UID of the Resource (a.k.a. asset tag)."@en ;
+    rdfs:domain noria:Resource ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:identifier ;
+    vs:term_status "stable" .
+
+noria:resourceManagementIPAddress a owl:ObjectProperty ;
+    rdfs:label "resourceManagementIPAddress" ;
+    rdfs:comment "Specifies the IP address for remote management of the Resource, if relevant."@en ;
+    rdfs:domain noria:Resource ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf observable:ipAddress ;
+    vs:term_status "unstable" ;
+    skos:changeNote "Introduced in v0.2" ;
+    skos:example """- IPv4: 192.168.1.25.
+- IPv6: 2001:0db8:0000:0000:0000:8a2e:0370:7334"""@en .
+
+noria:resourceProductModel a owl:ObjectProperty ;
+    rdfs:label "resourceProductModel" ;
+    rdfs:comment "The product model of the Resource."@en ;
+    rdfs:domain noria:Resource ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:ProductModel ;
+    vs:term_status "stable" .
+
+noria:resourceSerialNumber a owl:DatatypeProperty ;
+    rdfs:label "resourceSerialNumber" ;
+    rdfs:comment "The serial number of the Resource."@en ;
+    rdfs:domain noria:Resource ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:identifier ;
+    vs:term_status "stable" .
+
+noria:resourceType a owl:ObjectProperty ;
+    rdfs:label "resourceType" ;
+    rdfs:comment "The type of the Network Element Resource."@en ;
+    rdfs:domain noria:Resource ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/Resource/type> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    vs:term_status "stable" .
+
+noria:resourceUsageState a owl:ObjectProperty ;
+    rdfs:label "resourceUsageState" ;
+    rdfs:comment "The production state of the Resource."@en ;
+    rdfs:domain noria:Resource ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/Resource/LifecycleState> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    vs:term_status "stable" .
+
+noria:serviceType a owl:ObjectProperty ;
+    rdfs:label "serviceType" ;
+    rdfs:comment "The type of the Service."@en ;
+    rdfs:domain noria:Service ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/service/type> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "unstable" ;
+    skos:changeNote "Introduced in v0.2" .
+
+noria:siteId a owl:DatatypeProperty ;
+    rdfs:label "siteId" ;
+    rdfs:comment "A unique identifier of a Site."@en ;
+    rdfs:domain bot:Site ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf dcterms:identifier ;
+    vs:term_status "unstable" ;
+    skos:changeNote "Change in v0.2: rdfs:range moved from noria:Site to bot:Site." .
+
+noria:sitePrincipalAddressCityName a owl:DatatypeProperty ;
+    rdfs:label "sitePrincipalAddressCityName" ;
+    rdfs:comment """City Name for a Site.
+
+Alignment:
+- *GeoNames*: a `P` class `gn:Feature` (city, village, etc.) may correspond to this property."""@en ;
+    rdfs:domain bot:Site ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf noria:sitePrincipalAddress ;
+    vs:term_status "unstable" ;
+    skos:changeNote "Change in v0.2: rdfs:range moved from noria:Site to bot:Site." .
+
+noria:sitePrincipalAddressCountry a owl:DatatypeProperty ;
+    rdfs:label "sitePrincipalAddressCountry" ;
+    rdfs:comment """Country name or code for a Site.
+
+Alignment:
+- *GeoNames*:
+  - a `A` class `gn:Feature` (country, state, region, etc.) may correspond to this property.
+  - prefer ISO 3166 values for easier matching with `gn:countryCode`.
+"""@en ;
+    rdfs:domain bot:Site ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf noria:sitePrincipalAddress,
+        gn:countryCode ;
+    vs:term_status "unstable" .
+
+noria:sitePrincipalAddressPostalCode a owl:DatatypeProperty ;
+    rdfs:label "sitePrincipalAddressPostalCode" ;
+    rdfs:comment """Postal Code for a Site.
+
+Alignment:
+- *GeoNames*: *ADM2*, *ADM3* or *ADM4* annotations may correspond to this property, depending on the considered country."""@en ;
+    rdfs:domain bot:Site ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf noria:sitePrincipalAddress,
+        gn:postalCode ;
+    vs:term_status "unstable" ;
+    skos:changeNote "Change in v0.2: rdfs:range moved from noria:Site to bot:Site." .
+
+noria:sitePrincipalAddressStreet a owl:DatatypeProperty ;
+    rdfs:label "sitePrincipalAddressStreet" ;
+    rdfs:comment "Street for a Site."@en ;
+    rdfs:domain bot:Site ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf noria:sitePrincipalAddress ;
+    vs:term_status "unstable" .
+
+noria:siteType a owl:DatatypeProperty ;
+    rdfs:label "siteType" ;
+    rdfs:comment "The type of a Site."@en ;
+    rdfs:domain bot:Site ;
+    rdfs:isDefinedBy noria: ;
+    vs:term_status "unstable" ;
+    skos:changeNote "Change in v0.2: rdfs:range moved from noria:Site to bot:Site." ;
+    skos:example "building, data center, rack" .
+
+noria:structuralObservableOf a owl:ObjectProperty ;
+    rdfs:label "structuralObservableOf"@en ;
+    rdfs:comment "Relates some `StructuralObservable` instance to some `StructuralElement` instance."@en ;
+    rdfs:isDefinedBy noria: ;
+    owl:inverseOf noria:structuralElementProperty ;
+    vs:term_status "unstable" .
+
+noria:troubleTicketCharacteristic a owl:ObjectProperty ;
+    rdfs:label "troubleTicketCharacteristic" ;
+    rdfs:comment "A list of Characteristics of the ticket (TroubleTicketCharacteristic [*]). The Trouble ticket specific characteristics"@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    vs:term_status "unstable" .
+
+noria:troubleTicketCommittedRestorationDateTime a owl:DatatypeProperty ;
+    rdfs:label "troubleTicketCommittedRestorationDateTime" ;
+    rdfs:comment "The Customer Commitment Deadline Date (calculated on product information)."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf dcterms:date ;
+    vs:term_status "stable" .
+
+noria:troubleTicketCriticity a owl:ObjectProperty ;
+    rdfs:label "troubleTicketCriticity"@en ;
+    rdfs:comment "The ticket criticity from the customer impact perspective."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/TroubleTicket/category> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "unstable" ;
+    skos:example "Interrupted service, Corrupted service, Working backup, etc."@en .
+
+noria:troubleTicketDetectionDateTime a owl:DatatypeProperty ;
+    rdfs:label "troubleTicketDetectionDateTime" ;
+    rdfs:comment "The date on which the trouble was discovered."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dcterms:date ;
+    vs:term_status "stable" .
+
+noria:troubleTicketFreezeItem a owl:ObjectProperty ;
+    rdfs:label "troubleTicketFreezeItem"@en ;
+    rdfs:comment "The ticket freeze period history."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:seeAlso noria:documentStatusHistory ;
+    vs:term_status "unstable" ;
+    skos:example "A list of `noria:EventRecord` specifically describing the freeze periods for the given `noria:TroubleTicket`." .
+
+noria:troubleTicketImpacts a owl:ObjectProperty ;
+    rdfs:label "troubleTicketImpacts"@en ;
+    rdfs:comment "A list of resources or services (applications) impacted by the trouble."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:seeAlso noria:troubleTicketRelatedResource,
+        noria:troubleTicketRelatedService ;
+    rdfs:subPropertyOf dcterms:relation ;
+    vs:term_status "unstable" ;
+    skos:example "TroubleTicket.troubleTicketImpacts({Application [*], Resource [*]})" .
+
+noria:troubleTicketIsNotificationEnable a owl:DatatypeProperty ;
+    rdfs:label "troubleTicketIsNotificationEnable" ;
+    rdfs:comment "The *enable* or *disable* external notification on trouble ticket events."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:boolean ;
+    vs:term_status "stable" .
+
+noria:troubleTicketNoteCommentType a owl:ObjectProperty ;
+    rdfs:label "troubleTicketNoteCommentType" ;
+    rdfs:comment "The comment provenance type and/or disclosure rules family."@en ;
+    rdfs:domain noria:TroubleTicketNote ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/TroubleTicket/commentType> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "stable" ;
+    skos:example "Customer, Group, Internal, System, etc."@en .
+
+noria:troubleTicketNoteCorrelatedExecution a owl:ObjectProperty ;
+    rdfs:label "troubleTicketNoteCorrelatedExecution" ;
+    rdfs:comment """The correlated *ProcedureExecutionContainer* corresponding to the corrective maintenance actions depicted in the Trouble Ticket Note (i.e. the set of `EventRecord` about interactions with the system and as notified by the system).
+
+From a practical perspective, relating a `noria:TroubleTicketNote` to a `pep:ProcedureExecutionContainer` is akin to show off the materialization of a corrective maintenance action from the technical perspective.
+Note that for actions undoubtedly related to a given trouble ticket note (i.e. that can be asserted without mining for execution context candidates), one can avoid using `troubleTicketNoteCorrelatedExecution` by directly relating the note to `EventRecord` with `ldp:member` as `TroubleTicket` and `TroubleTicketNote` are themselves subclasses of `pep:ProcedureExecutionContainer`.
+"""@en ;
+    rdfs:domain noria:TroubleTicketNote ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range pep:ProcedureExecutionContainer ;
+    rdfs:subPropertyOf dcterms:relation ;
+    vs:term_status "unstable" ;
+    skos:changeNote """Changes in v0.2:
+- Adding the troubleTicketNoteCorrelatedExecution property.
+""" .
+
+noria:troubleTicketNoteOperationType a owl:ObjectProperty ;
+    rdfs:label "troubleTicketNoteOperationType" ;
+    rdfs:comment "The operation type of the note." ;
+    rdfs:domain noria:TroubleTicketNote ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/TroubleTicket/operationType> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "stable" ;
+    skos:example "Inward customer comments, Local customer call back, Tests and measurements, Diagnosis, etc."@en .
+
+noria:troubleTicketOrigin a owl:ObjectProperty ;
+    rdfs:label "troubleTicketOrigin" ;
+    rdfs:comment "The person or group family at the origin of the creation of the Trouble Ticket."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/TroubleTicket/origin> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "unstable" ;
+    skos:example "Customer, Supervision, Internal, Carrier, User, Partners" .
+
+noria:troubleTicketPartyIntervention a owl:ObjectProperty ;
+    rdfs:label "troubleTicketPartyIntervention"@en ;
+    rdfs:comment "The history of groups activation and responsibility transfer."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    vs:term_status "unstable" .
+
+noria:troubleTicketPlannedRestorationDateTime a owl:DatatypeProperty ;
+    rdfs:label "troubleTicketPlannedRestorationDateTime" ;
+    rdfs:comment "Confirmed to customer planned restoration date Actual Time to Restore (ATR)."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dcterms:date ;
+    vs:term_status "stable" .
+
+noria:troubleTicketPriority a owl:ObjectProperty ;
+    rdfs:label "troubleTicketPriority"@en ;
+    rdfs:comment "The trouble management priority."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/TroubleTicket/priority> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "stable" ;
+    skos:example "P1, P2, P3, P4" .
+
+noria:troubleTicketRelatedParty a owl:ObjectProperty ;
+    rdfs:label "troubleTicketRelatedParty" ;
+    rdfs:comment "The related party(ies) that are associated to the ticket."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range foaf:Agent ;
+    rdfs:subPropertyOf noria:eventRelatedParty ;
+    vs:term_status "unstable" .
+
+noria:troubleTicketSeverity a owl:ObjectProperty ;
+    rdfs:label "troubleTicketSeverity" ;
+    rdfs:comment """The criticity of the incident.
+
+The classification (severity) of the Incident may be defined in accordance with Service Level Agreement (SLA) requirements.
+The thresholds of Incident resolution depend on standards defined per service type.
+When the thresholds are exceeded, specific process of escalation may be activated."""@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/TroubleTicket/severity> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "stable" ;
+    skos:example "Minor, Major, Blocking, etc."@en .
+
+noria:troubleTicketStatusCurrent a owl:ObjectProperty ;
+    rdfs:label "troubleTicketStatusCurrent" ;
+    rdfs:comment "The current activity status of the trouble ticket."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/TroubleTicket/status> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    vs:term_status "stable" ;
+    skos:example "Initialised, InProgress, Frozen, Restored, Resolved, Closed" .
+
+noria:troubleTicketSupervisionTool a owl:DatatypeProperty ;
+    rdfs:label "troubleTicketSupervisionTool" ;
+    rdfs:comment "Supervision tool which detected the problem."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:source ;
+    vs:term_status "unstable" .
+
+noria:troubleTicketTargetRestorationDateTime a owl:DatatypeProperty ;
+    rdfs:label "troubleTicketTargetRestorationDateTime" ;
+    rdfs:comment "The Customer initial restoration date Estimated Time to Restore (ETR)."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dcterms:date ;
+    vs:term_status "stable" .
+
+noria:troubleTicketTrigger a owl:ObjectProperty ;
+    rdfs:label "troubleTicketTrigger" ;
+    rdfs:comment "The EventRecord at the origin of the creation of the Trouble Ticket."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:EventRecord ;
+    rdfs:subPropertyOf dcterms:source ;
+    vs:term_status "stable" ;
+    skos:example "EventRecord(<event/LOG_srvz01.dfg0f873c811_C015FWR080_2020-11-25>)" .
+
+noria:troubleTicketType a owl:ObjectProperty ;
+    rdfs:label "troubleTicketType" ;
+    rdfs:comment "The ticket type."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/TroubleTicket/type> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "stable" ;
+    skos:example "Failure, Long period assistance, Assistance, Installation, Maintenance, Parametrization, etc."@en .
+
+noria:troubleTicketUrgency a owl:ObjectProperty ;
+    rdfs:label "troubleTicketUrgency" ;
+    rdfs:comment "The priority level of the incident."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/TroubleTicket/urgency> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "stable" ;
+    skos:example "Immediate Intervention, Deferred Intervention, (State of) Emergency, No intervention, etc." .
+
+noria:virtualServerStatus a owl:ObjectProperty ;
+    rdfs:label "virtualServerStatus" ;
+    rdfs:comment "The operational status of the Virtual Server."@en ;
+    rdfs:domain noria:Resource ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/Resource/OperationalState> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:subPropertyOf noria:structuralElementObservable ;
+    vs:term_status "unstable" .
+
+vmkg: a owl:Ontology ;
+    rdfs:label "VM Placement Cybersecurity KG Ontology"@en ;
+    rdfs:comment "Extension ontology for VM placement optimisation and cybersecurity operations (Moving Target Defense, Quarantine). Reuses DevOpsInfra and NORIA-O."@en ;
+    owl:imports <http://w3id.org/devops-infra/data-center>,
+        <http://w3id.org/devops-infra/server>,
+        noria: ;
+    owl:versionInfo "0.1" .
+
+vmkg:CriticalVM a owl:Class ;
+    rdfs:label "CriticalVM"@en ;
+    rdfs:comment "A VirtualServer whose serviceClass is 'S1'. Inferred automatically by the OWL reasoner via equivalentClass restriction — no need to assert rdf:type vmkg:CriticalVM manually."@en ;
+    rdfs:subClassOf :VirtualServer ;
+    owl:equivalentClass vmkg:_s1_intersection .
+
+vmkg:HighRiskServer a owl:Class ;
+    rdfs:label "HighRiskServer"@en ;
+    rdfs:comment "A PhysicalServer running an OS with at least one CVE whose cvssScore >= 7.0. Instances are materialised by a SPARQL CONSTRUCT query in reasoning/infer.py (full automated inference requires SWRL, beyond OWL 2 DL)."@en ;
+    rdfs:subClassOf :PhysicalServer .
+
+vmkg:VirtualNetworkFunction a owl:Class ;
+    rdfs:label "VirtualNetworkFunction"@en ;
+    rdfs:comment "A Virtual Machine implementing a specific network or security function (e.g. firewall, IDS, load balancer). Subclass of devopsserv:VirtualServer."@en ;
+    rdfs:subClassOf :VirtualServer .
+
+vmkg:antiAffinityRuleType a owl:DatatypeProperty ;
+    rdfs:label "antiAffinityRuleType"@en ;
+    rdfs:comment "Type of anti-affinity constraint: 'hard' (must not share) or 'soft' (prefer not to share)."@en ;
+    rdfs:domain vmkg:AntiAffinityRule ;
+    rdfs:range xsd:string .
+
+vmkg:bandwidthMbps a owl:DatatypeProperty ;
+    rdfs:label "bandwidthMbps"@en ;
+    rdfs:comment "Available bandwidth in Mbps."@en ;
+    rdfs:domain vmkg:NetworkLink ;
+    rdfs:range xsd:float .
+
+vmkg:compromisedServer a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "compromisedServer"@en ;
+    rdfs:comment "The PhysicalServer flagged by the IDS as compromised."@en ;
+    rdfs:domain vmkg:QuarantineEvent ;
+    rdfs:range :PhysicalServer .
+
+vmkg:cveId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "cveId"@en ;
+    rdfs:comment "The official CVE identifier, e.g. 'CVE-2024-1234'."@en ;
+    rdfs:domain vmkg:CVE ;
+    rdfs:range xsd:string .
+
+vmkg:cvssScore a owl:DatatypeProperty ;
+    rdfs:label "cvssScore"@en ;
+    rdfs:comment "CVSS v3 base score (0.0 – 10.0)."@en ;
+    rdfs:domain vmkg:CVE ;
+    rdfs:range xsd:float .
+
+vmkg:evacuationMakespan a owl:DatatypeProperty ;
+    rdfs:label "evacuationMakespan"@en ;
+    rdfs:comment "Total time (seconds) to complete the evacuation of Critical VMs, computed by the Quarantine OR algorithm."@en ;
+    rdfs:domain vmkg:QuarantineEvent ;
+    rdfs:range xsd:float .
+
+vmkg:hammingDistance a owl:DatatypeProperty ;
+    rdfs:label "hammingDistance"@en ;
+    rdfs:comment "Number of VMs that change their host server between Pt and Pt+1."@en ;
+    rdfs:domain vmkg:MigrationPlan ;
+    rdfs:range xsd:integer .
+
+vmkg:hasAntiAffinityMember a owl:ObjectProperty ;
+    rdfs:label "hasAntiAffinityMember"@en ;
+    rdfs:comment "Links an AntiAffinityRule to one of the VMs participating in the rule."@en ;
+    rdfs:domain vmkg:AntiAffinityRule ;
+    rdfs:range :VirtualServer .
+
+vmkg:hasVulnerability a owl:ObjectProperty ;
+    rdfs:label "hasVulnerability"@en ;
+    rdfs:comment "Links an OperatingSystem to the CVEs that affect it. Inverse of vmkg:affectsOS."@en ;
+    rdfs:domain vmkg:OperatingSystem ;
+    rdfs:range vmkg:CVE ;
+    owl:inverseOf vmkg:affectsOS .
+
+vmkg:inScenario a owl:ObjectProperty ;
+    rdfs:label "inScenario"@en ;
+    rdfs:domain vmkg:Placement ;
+    rdfs:range vmkg:PlacementScenario .
+
+vmkg:latencyMs a owl:DatatypeProperty ;
+    rdfs:label "latencyMs"@en ;
+    rdfs:comment "Round-trip latency in milliseconds."@en ;
+    rdfs:domain vmkg:NetworkLink ;
+    rdfs:range xsd:float .
+
+vmkg:linkSource a owl:ObjectProperty ;
+    rdfs:label "linkSource"@en ;
+    rdfs:domain vmkg:NetworkLink ;
+    rdfs:range default1:DataCenter .
+
+vmkg:linkTarget a owl:ObjectProperty ;
+    rdfs:label "linkTarget"@en ;
+    rdfs:domain vmkg:NetworkLink ;
+    rdfs:range default1:DataCenter .
+
+vmkg:migrationBudgetGB a owl:DatatypeProperty ;
+    rdfs:label "migrationBudgetGB"@en ;
+    rdfs:comment "Total memory (GB) of VMs that may be migrated, constrained by available network bandwidth."@en ;
+    rdfs:domain vmkg:MigrationPlan ;
+    rdfs:range xsd:float .
+
+vmkg:onServer a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "onServer"@en ;
+    rdfs:domain vmkg:Placement ;
+    rdfs:range :PhysicalServer .
+
+vmkg:osName a owl:DatatypeProperty ;
+    rdfs:label "osName"@en ;
+    rdfs:comment "Common name of the OS (e.g. 'Ubuntu 22.04', 'Windows Server 2019')."@en ;
+    rdfs:domain vmkg:OperatingSystem ;
+    rdfs:range xsd:string .
+
+vmkg:osVersion a owl:DatatypeProperty ;
+    rdfs:label "osVersion"@en ;
+    rdfs:domain vmkg:OperatingSystem ;
+    rdfs:range xsd:string .
+
+vmkg:placementTimestamp a owl:DatatypeProperty ;
+    rdfs:label "placementTimestamp"@en ;
+    rdfs:domain vmkg:Placement ;
+    rdfs:range xsd:dateTime .
+
+vmkg:placesVM a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "placesVM"@en ;
+    rdfs:domain vmkg:Placement ;
+    rdfs:range :VirtualServer .
+
+vmkg:runsOS a owl:ObjectProperty ;
+    rdfs:label "runsOS"@en ;
+    rdfs:comment "Links a PhysicalServer to its OperatingSystem instance. Supersedes devopsserv:operatingSystem (string literal) for this project."@en ;
+    rdfs:domain :PhysicalServer ;
+    rdfs:range vmkg:OperatingSystem .
+
+vmkg:scenarioLabel a owl:DatatypeProperty ;
+    rdfs:label "scenarioLabel"@en ;
+    rdfs:domain vmkg:PlacementScenario ;
+    rdfs:range xsd:string .
+
+vmkg:scenarioObjectiveValue a owl:DatatypeProperty ;
+    rdfs:label "scenarioObjectiveValue"@en ;
+    rdfs:comment "The objective value (e.g. number of servers used) returned by the OR algorithm."@en ;
+    rdfs:domain vmkg:PlacementScenario ;
+    rdfs:range xsd:float .
+
+vmkg:sourcePlacement a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "sourcePlacement"@en ;
+    rdfs:domain vmkg:MigrationPlan ;
+    rdfs:range vmkg:PlacementScenario .
+
+vmkg:targetPlacement a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "targetPlacement"@en ;
+    rdfs:domain vmkg:MigrationPlan ;
+    rdfs:range vmkg:PlacementScenario .
+
+vmkg:triggeredBy a owl:DatatypeProperty ;
+    rdfs:label "triggeredBy"@en ;
+    rdfs:comment "Identifier of the IDS alert or rule that triggered this quarantine event."@en ;
+    rdfs:domain vmkg:QuarantineEvent ;
+    rdfs:range xsd:string .
+
+devopscore:status a owl:ObjectProperty .
+
+<http://w3id.org/devops-infra/data-center> a owl:Ontology ;
+    dc:creator "David Chaves-Fraga (Ontology Engineering Group - Universidad Politécnica de Madrid)",
+        "Hu Peng (Huawei Research Ireland)",
+        "Jhon Toledo (Ontology Engineering Group - Universidad Politécnica de Madrid)",
+        "José Mora (Huawei Research Ireland)",
+        "Julián Arenas-Guerrero (Ontology Engineering Group - Universidad Politécnica de Madrid)",
+        "Mingxue Wang (Huawei Research Ireland)",
+        "Nicholas Burrett (Huawei Research Ireland)",
+        "Oscar Corcho (Ontology Engineering Group - Universidad Politécnica de Madrid)",
+        "Puchao Zhang (Huawei Research Ireland)",
+        "Raúl Alcázar (Ontology Engineering Group - Universidad Politécnica de Madrid)" ;
+    dc:identifier "http://w3id.org/devops-infra/data-center" ;
+    dc:title "Ontology for the representation of data centers"@en ;
+    dcterms:hasFormat "http://w3id.org/devops-infra/data-center.owl" ;
+    dcterms:issued "2021-04-15" ;
+    dcterms:license "https://creativecommons.org/licenses/by/4.0" ;
+    vann:preferredNamespacePrefix "devopsdc" ;
+    vann:preferredNamespaceUri "http://w3id.org/devops-infra/data-center#" ;
+    rdfs:comment "This ontology has been created in the context of a collaboration between the Ontology Engineering Group and Huawei Research Ireland" ;
+    owl:imports <http://w3id.org/devops-infra/core/1.0.0>,
+        <http://www.w3.org/2004/02/skos/core> ;
+    owl:versionIRI <http://w3id.org/devops-infra/data-center/1.0.0> ;
+    owl:versionInfo "First official release"@en .
+
+default1:allowsConnectionVia a owl:ObjectProperty ;
+    rdfs:label "allows connection via"@en ;
+    rdfs:comment "The Data Center can be connected through a Data Center Connection"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range default1:DataCenterConnection .
+
+default1:city a owl:DatatypeProperty ;
+    rdfs:label "city"@en ;
+    rdfs:comment "The city where a location is"@en ;
+    rdfs:domain default1:Location ;
+    rdfs:range xsd:string .
+
+default1:cloudAvailabilityZone a owl:DatatypeProperty ;
+    rdfs:label "cloud availability zone"@en ;
+    rdfs:comment "The cloud availability zone for the Data Center"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range xsd:string .
+
+default1:cloudRegion a owl:DatatypeProperty ;
+    rdfs:label "cloud region"@en ;
+    rdfs:comment "The cloud region where the Data Center operates"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range xsd:string .
+
+default1:dataCenterConnectionType a owl:ObjectProperty .
+
+default1:dataCenterType a owl:ObjectProperty ;
+    rdfs:label "data center type"@en ;
+    rdfs:comment "The type of a Data Center. For example, it may be and Internet Data Center (IDC) or a Virtual Data Center providing Infrastructure as a Service (IAAS)."@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <http://w3id.org/devops-infra/kos/data-center-type> ;
+                        owl:onProperty skos:inScheme ] ) ] .
+
+default1:endInternetDataCenter a owl:ObjectProperty .
+
+default1:hostPrefix a owl:DatatypeProperty ;
+    rdfs:label "host prefix"@en ;
+    rdfs:comment "The host prefix for the Data Center"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range xsd:string .
+
+default1:hosts a owl:ObjectProperty ;
+    rdfs:label "hosts"@en ;
+    rdfs:comment "A Data Center may host a number of physical and logical items (frames, servers, service clusters, BGPAS, etc.)"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( devopscore:Resource devopscore:ResourceGroup ) ] .
+
+default1:linuxPrimaryDataCenterIP a owl:DatatypeProperty ;
+    rdfs:label "Linux primary data center IP address"@en ;
+    rdfs:comment "The IP address of the Linux primary Data Center"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range xsd:string .
+
+default1:locatedIn a owl:ObjectProperty ;
+    rdfs:label "located In"@en ;
+    rdfs:comment "The Data Center is placed in a Location, with a specific GPS position, city, region and timezone"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range default1:Location .
+
+default1:locatedInSite a owl:ObjectProperty ;
+    rdfs:label "located in site"@en ;
+    rdfs:comment "The Data Center is located in a Site"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range <http://w3id.org/devops-infra/organisation#Site> .
+
+default1:managementIP a owl:DatatypeProperty ;
+    rdfs:label "management IP address"@en ;
+    rdfs:comment "The IP address to manage the Data Center"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range xsd:string .
+
+default1:networkServiceProviderIP a owl:DatatypeProperty ;
+    rdfs:label "network service provider IP address"@en ;
+    rdfs:comment "The IP address of the Network Service Provider of the Data Center"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range xsd:string .
+
+default1:networkTimeProtocolIP a owl:DatatypeProperty ;
+    rdfs:label "network time protocol IP address"@en ;
+    rdfs:comment "The IP address of the Network Time Protocol used by the Data Center"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range xsd:string .
+
+default1:offersIPAddress a owl:ObjectProperty ;
+    rdfs:label "offers IP Address"@en ;
+    rdfs:comment "The Data Center offers IP Addresses to its customers"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range <http://w3id.org/devops-infra/network#IPAddress> .
+
+default1:offersIPNetwork a owl:ObjectProperty ;
+    rdfs:label "offers IP Network"@en ;
+    rdfs:comment "The Data Center offers an IP Network to its customers"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range <http://w3id.org/devops-infra/network#IPNetwork> .
+
+default1:offersNetworkSegment a owl:ObjectProperty ;
+    rdfs:label "offers Network Segment"@en ;
+    rdfs:comment "The Data Center offers a Network Segment to its customers"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range <http://w3id.org/devops-infra/network#NetworkSegment> .
+
+default1:primaryDataCenterHostname a owl:DatatypeProperty ;
+    rdfs:label "primary data center hostname"@en ;
+    rdfs:comment "The hostname of the primary Data Center"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range xsd:string .
+
+default1:primaryDataCenterIP a owl:DatatypeProperty ;
+    rdfs:label "primary data center IP address"@en ;
+    rdfs:comment "The IP address of the primary Data Center"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range xsd:string .
+
+default1:region a owl:DatatypeProperty ;
+    rdfs:label "region"@en ;
+    rdfs:comment "The region where a location is"@en ;
+    rdfs:domain default1:Location ;
+    rdfs:range xsd:string .
+
+default1:startInternetDataCenter a owl:ObjectProperty .
+
+default1:timezone a owl:DatatypeProperty ;
+    rdfs:label "timezone"@en ;
+    rdfs:comment "The timezone where a location is"@en ;
+    rdfs:domain default1:Location ;
+    rdfs:range xsd:string .
+
+default1:vendorAvailabilityZone a owl:DatatypeProperty ;
+    rdfs:label "vendor availability zone"@en ;
+    rdfs:comment "The vendor availability zone for the Data Center"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range xsd:string .
+
+default1:vendorRegion a owl:DatatypeProperty ;
+    rdfs:label "vendor region"@en ;
+    rdfs:comment "The vendor region where the Data Center operates"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range xsd:string .
+
+default1:windowsPrimaryDataCenterIP a owl:DatatypeProperty ;
+    rdfs:label "Windows primary data center IP address"@en ;
+    rdfs:comment "The IP address of the Windows primary Data Center"@en ;
+    rdfs:domain default1:DataCenter ;
+    rdfs:range xsd:string .
+
+<http://w3id.org/devops-infra/hardware#networkCard> a owl:ObjectProperty ;
+    rdfs:range <http://w3id.org/devops-infra/hardware#NetworkCard> ;
+    rdfs:subPropertyOf devopscore:dependsOn .
+
+<http://w3id.org/devops-infra/kos/status> a owl:NamedIndividual,
+        skos:ConceptScheme .
+
+<http://w3id.org/devops-infra/network#delay> a owl:DatatypeProperty .
+
+<http://w3id.org/devops-infra/network#packetLoss> a owl:DatatypeProperty .
+
+<http://w3id.org/devops-infra/server> a owl:Ontology ;
+    dc:creator "David Chaves-Fraga (Ontology Engineering Group - Universidad Politécnica de Madrid)",
+        "Jhon Toledo (Ontology Engineering Group - Universidad Politécnica de Madrid)",
+        "Julián Arenas-Guerrero (Ontology Engineering Group - Universidad Politécnica de Madrid)",
+        "Oscar Corcho (Ontology Engineering Group - Universidad Politécnica de Madrid)",
+        "Puchao Zhang (Huawei Research Ireland)",
+        "Raúl Alcázar (Ontology Engineering Group - Universidad Politécnica de Madrid)" ;
+    dc:identifier "http://w3id.org/devops-infra/server" ;
+    dc:title "Ontology for the representation of the infrastructure of servers"@en ;
+    dcterms:hasFormat "http://w3id.org/devops-infra/server.owl" ;
+    dcterms:issued "2021-04-15" ;
+    dcterms:license "https://creativecommons.org/licenses/by/4.0" ;
+    vann:preferredNamespacePrefix "devopsserv" ;
+    vann:preferredNamespaceUri "http://w3id.org/devops-infra/server#" ;
+    rdfs:comment "This ontology has been created in the context of a collaboration between the Ontology Engineering Group and Huawei Research Ireland" ;
+    owl:imports <http://w3id.org/devops-infra/core/1.0.0>,
+        <http://www.w3.org/2004/02/skos/core> ;
+    owl:versionIRI <http://w3id.org/devops-infra/server/1.0.0> ;
+    owl:versionInfo "First official release"@en .
+
+:assignmentStatus a owl:ObjectProperty ;
+    rdfs:label "assignment Status"@en ;
+    rdfs:comment "The status related to the assignment of a Server, which can be in use, ready, apply recovery, etc."@en ;
+    rdfs:domain :Server ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <http://w3id.org/devops-infra/kos/assignment-status> ;
+                        owl:onProperty skos:inScheme ] ) ] .
+
+:chargeMode a owl:ObjectProperty ;
+    rdfs:label "charge mode"@en ;
+    rdfs:comment "The type of charge mode for a virtual server (prepaid or postpaid)"@en ;
+    rdfs:domain :VirtualServer ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <http://w3id.org/devops-infra/kos/charge-mode> ;
+                        owl:onProperty skos:inScheme ] ) ] .
+
+:containsDisk a owl:ObjectProperty ;
+    rdfs:label "contains disk"@en ;
+    rdfs:comment "This property identifies the disks that are physically mounted in a Physical Server"@en ;
+    rdfs:domain :PhysicalServer ;
+    rdfs:range <http://w3id.org/devops-infra/hardware#Disk> ;
+    rdfs:subPropertyOf devopscore:dependsOn .
+
+:creationType a owl:ObjectProperty ;
+    rdfs:label "creation type"@en ;
+    rdfs:comment "It specifies how a Virtual Server has been created (single or batch)"@en ;
+    rdfs:domain :VirtualServer ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <http://w3id.org/devops-infra/kos/creation-type> ;
+                        owl:onProperty skos:inScheme ] ) ] .
+
+:hasAccount a owl:ObjectProperty ;
+    rdfs:label "has account"@en ;
+    rdfs:comment "A server may have user accounts associated to it"@en ;
+    rdfs:domain :Server ;
+    rdfs:range :Account ;
+    owl:inverseOf :isAccountOf .
+
+:hostConfiguration a owl:ObjectProperty ;
+    rdfs:label "host configuration"@en ;
+    rdfs:comment "This property links a Virtual Server with its Host Configuration"@en ;
+    rdfs:domain :VirtualServer ;
+    rdfs:range :HostConfiguration .
+
+:hostImage a owl:ObjectProperty ;
+    rdfs:domain :VirtualServer ;
+    rdfs:range :HostImage .
+
+:hosts a owl:ObjectProperty ;
+    rdfs:label "hosts"@en ;
+    rdfs:comment "A Physical Server can host multiple Virtual Servers"@en ;
+    rdfs:domain :PhysicalServer ;
+    rdfs:range :VirtualServer .
+
+:isAccountOf a owl:ObjectProperty ;
+    rdfs:label "is Account Of"@en ;
+    rdfs:comment "An account is associated to a Server"@en ;
+    rdfs:domain :Account ;
+    rdfs:range :Server .
+
+:memory a owl:DatatypeProperty ;
+    rdfs:label "memory"@en ;
+    rdfs:comment "Amount of memory of a Resource (e.g., Host Flavor, Server, etc.), in GB"@en ;
+    rdfs:range xsd:float ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:networkPerformance a owl:DatatypeProperty ;
+    rdfs:label "network performance"@en ;
+    rdfs:comment "The type of performance of thye network associated to a Resource (e.g., Host Flavor, Server, etc.). This may be an enumerated value (defined in a SKOS Concept Scheme) or any string, as there is no consensus on the values to be used. Commonly used values are: low, moderate, high, etc."@en ;
+    rdfs:range xsd:string .
+
+:numberCPUs a owl:DatatypeProperty ;
+    rdfs:label "number of CPUs"@en ;
+    rdfs:comment "The number of CPUs of a Resource (Host Flavor, Server, etc.)"@en ;
+    rdfs:range xsd:int .
+
+:physicalServerStatus a owl:ObjectProperty ;
+    rdfs:label "physical Server Status"@en ;
+    rdfs:comment "The status of a Physical Server, which can be active, hard reboot, error, etc."@en ;
+    rdfs:domain :PhysicalServer ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <http://w3id.org/devops-infra/kos/physical-server-status> ;
+                        owl:onProperty skos:inScheme ] ) ] .
+
+:processorArchitecture a owl:DatatypeProperty ;
+    rdfs:label "processor architecture"@en ;
+    rdfs:comment "The type of processor architecture that is used by a Resource (e.g., a Host Flavor, a Server, etc.). It will be usually 32-bit or 64-bit."@en ;
+    rdfs:range xsd:string .
+
+:storageCapacity a owl:DatatypeProperty ;
+    rdfs:label "storage capacity"@en ;
+    rdfs:comment "The amount of storage, in GB, of a Resource (e.g., Host Flavor, Server, etc.). As there may be several virtual or physical disks associated to it, it is represented as a string (e.g., 1x160, 2x40, etc.)"@en ;
+    rdfs:range xsd:string .
+
+:virtualServerStatus a owl:ObjectProperty ;
+    rdfs:label "virtual Server Status"@en ;
+    rdfs:comment "This property allows specifying the status of a virtual server"@en ;
+    rdfs:domain :VirtualServer ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <http://w3id.org/devops-infra/kos/virtual-server-status> ;
+                        owl:onProperty skos:inScheme ] ) ] .
+
+:vmConfPath a owl:DatatypeProperty ;
+    rdfs:domain :VirtualServer ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:vmFile a owl:DatatypeProperty ;
+    rdfs:domain :VirtualServer ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:vmImgPath a owl:DatatypeProperty ;
+    rdfs:domain :VirtualServer ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+wgs84_pos:lat a owl:DatatypeProperty .
+
+wgs84_pos:long a owl:DatatypeProperty .
+
+noria:ActionPostCondition a owl:Class ;
+    rdfs:label "ActionPostCondition" ;
+    rdfs:comment """Set of Post Conditions or Potential outcomes that the execution of some OperationPlan may satisfy/lead to/confirm/solve.
+
+From the *ChangeRequest* perspective this enables to declare what to observe in order to confirm that the Procedure reached its goal; from the *TroubleTicket* perspective this enables to capitalize on expectations and outcomes for a given Procedure."""@en ;
+    rdfs:isDefinedBy <https://en.wikipedia.org/wiki/Hoare_logic>,
+        noria: ;
+    rdfs:subClassOf noria:ProceduralObject ;
+    vs:term_status "unstable" ;
+    skos:example """In an Incident Management context, the materialization to expect, such as:
+- 'service restored',
+- 'traffic down',
+- 'Customer or a probe with that traffic coming up after some CLI command'.""" .
+
+noria:ActionPreCondition a owl:Class ;
+    rdfs:label "ActionPreCondition" ;
+    rdfs:comment "Set of Pre Conditions or Hypothesis enabling/leading to the potential execution of some OperationPlan."@en ;
+    rdfs:isDefinedBy <https://en.wikipedia.org/wiki/Hoare_logic>,
+        noria: ;
+    rdfs:subClassOf noria:ProceduralObject ;
+    vs:term_status "unstable" ;
+    skos:example "In an Incident Management context: when in situation X, shut link may help"@en .
+
+noria:Property a owl:Class ;
+    rdfs:label "Property"@en ;
+    rdfs:comment "An abstract representation of qualifiable, quantifiable, observable or operable qualities of some Element."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf seas:Property ;
+    vs:term_status "unstable" .
+
+noria:documentStatusHistory a owl:ObjectProperty ;
+    rdfs:label "documentStatusHistory" ;
+    rdfs:comment "The status change history of the document as recorded by the system's logging feature."@en ;
+    rdfs:domain noria:ChangeRequest,
+        noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:EventRecord ;
+    rdfs:subPropertyOf dcterms:references ;
+    vs:term_status "stable" ;
+    skos:example """EventRecord
+    .loggingTime("2019-01-23T11:58:00Z")
+    .logOriginatingManagementSystem(</object/APP_MyOSS>)
+    .references(</document/TT_2019-01-23_Resource1>)
+    .title("InProgress")
+    .type </kos/Notification/EventType/stateChange>""" .
+
+noria:problemCategory a owl:ObjectProperty ;
+    rdfs:label "problemCategory"@en ;
+    rdfs:comment "The *final* nature (for product ticket class) or technical impact (for resource ticket class) of the incident category of any Trouble Ticket or Incident Ticket."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/TroubleTicket/trouble-category> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:seeAlso noria:troubleTicketCategory ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "stable" ;
+    skos:example "Isolated customer site, Total breakdown, Working backup, Downgrading equipment, Inaccessible destination, etc." .
+
+noria:resourceManagedBy a owl:ObjectProperty ;
+    rdfs:label "resourceManagedBy" ;
+    rdfs:comment "The Support team or Owner of the Network Element (IT Resource)."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf noria:elementManagedBy ;
+    vs:term_status "stable" ;
+    skos:changeNote """Change in v0.2:
+- rdfs:range moved from noria:Team and noria:Organization to foaf:Agent.
+- Removing rdfs:range foaf:Agent as it is already defined by noria:elementManagedBy.
+- Removing rdfs:domain noria:Resource for noria:Resource and noria:NetworkLink compatibility.""" ;
+    skos:example """- Resource("DNS server").resourceManagedBy("DNS admin team")
+- NetworkLink("WAN Paris-Papeete").resourceManagedBy("International backbone support team")""" .
+
+noria:structuralElementDistinguishedName a owl:DatatypeProperty ;
+    rdfs:label "structuralElementDistinguishedName"@en ;
+    rdfs:comment "The Distinguished Name of the Structural Element Instance (i.e. unique identifier)."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf noria:elementDistinguishedName ;
+    vs:term_status "unstable" .
+
+noria:troubleTicketCategory a owl:ObjectProperty ;
+    rdfs:label "troubleTicketCategory"@en ;
+    rdfs:comment "The *initial* nature (for product ticket class) or technical impact (for resource ticket class) of the incident category of any Trouble Ticket or Incident Ticket."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue <https://w3id.org/noria/kos/TroubleTicket/trouble-category> ;
+                        owl:onProperty skos:inScheme ] ) ] ;
+    rdfs:seeAlso noria:problemCategory ;
+    rdfs:subPropertyOf dcterms:type ;
+    vs:term_status "stable" ;
+    skos:example "Isolated customer site, Total breakdown, Working backup, Downgrading equipment, Inaccessible destination, etc." .
+
+noria:troubleTicketCause a owl:DatatypeProperty ;
+    rdfs:label "troubleTicketCause"@en ;
+    rdfs:comment "The cause(s) defined for the trouble, in plain text."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf dcterms:description ;
+    vs:term_status "stable" ;
+    skos:example "SSH authentication failure due to loss of sync to NTP server and internal clock drift." .
+
+noria:troubleTicketRelatedResource a owl:ObjectProperty ;
+    rdfs:label "troubleTicketRelatedResource" ;
+    rdfs:comment "The Resource entity on which the trouble ticket has been created."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:Resource ;
+    rdfs:subPropertyOf dcterms:relation,
+        noria:eventRelatedElement ;
+    vs:term_status "stable" .
+
+noria:troubleTicketRelatedService a owl:ObjectProperty ;
+    rdfs:label "troubleTicketRelatedService" ;
+    rdfs:comment "The *Application* or *Service* entity on which trouble ticket has been created."@en ;
+    rdfs:domain noria:TroubleTicket ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:Application,
+        noria:ApplicationModule,
+        noria:Service ;
+    rdfs:subPropertyOf dcterms:relation,
+        noria:eventRelatedElement ;
+    vs:term_status "unstable" ;
+    skos:example """- TroubleTicket.troubleTicketImpacts("syslog-ng")
+  Application("syslog-ng").applicationType(<kos/application/type/service-platform>)
+
+- TroubleTicket.troubleTicketImpacts("Corporate Internet access Infrastructure")
+  Application("Corporate Internet access Infrastructure").applicationType(<kos/application/type/infrastructure>)
+""" .
+
+vmkg:_s1_intersection a owl:Class ;
+    owl:intersectionOf ( :VirtualServer vmkg:_s1_restriction ) .
+
+vmkg:_s1_restriction a owl:Restriction ;
+    owl:hasValue "S1" ;
+    owl:onProperty vmkg:serviceClass .
+
+vmkg:_sc_restriction a owl:Restriction ;
+    owl:cardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onProperty vmkg:serviceClass .
+
+vmkg:affectsOS a owl:ObjectProperty ;
+    rdfs:label "affectsOS"@en ;
+    rdfs:domain vmkg:CVE ;
+    rdfs:range vmkg:OperatingSystem .
+
+devopscore:ResourceGroup a owl:Class .
+
+<http://w3id.org/devops-infra/hardware#Disk> a owl:Class .
+
+<http://w3id.org/devops-infra/hardware#NetworkCard> a owl:Class .
+
+<http://w3id.org/devops-infra/kos/assignment-status> a owl:NamedIndividual,
+        skos:ConceptScheme .
+
+<http://w3id.org/devops-infra/kos/charge-mode> a owl:NamedIndividual,
+        skos:ConceptScheme .
+
+<http://w3id.org/devops-infra/kos/connection-type> a owl:NamedIndividual,
+        skos:ConceptScheme .
+
+<http://w3id.org/devops-infra/kos/creation-type> a owl:NamedIndividual,
+        skos:ConceptScheme .
+
+<http://w3id.org/devops-infra/kos/data-center-type> a owl:NamedIndividual,
+        skos:ConceptScheme .
+
+<http://w3id.org/devops-infra/kos/physical-server-status> a owl:NamedIndividual,
+        skos:ConceptScheme .
+
+<http://w3id.org/devops-infra/kos/virtual-server-status> a owl:NamedIndividual,
+        skos:ConceptScheme .
+
+<http://w3id.org/devops-infra/network#IPAddress> a owl:Class .
+
+<http://w3id.org/devops-infra/network#IPNetwork> a owl:Class .
+
+<http://w3id.org/devops-infra/network#NetworkSegment> a owl:Class .
+
+<http://w3id.org/devops-infra/network#SSHChannel> a owl:Class .
+
+<http://w3id.org/devops-infra/network#bandwidth> a owl:DatatypeProperty .
+
+<http://w3id.org/devops-infra/network#offersSSHChannel> a owl:ObjectProperty .
+
+<http://w3id.org/devops-infra/organisation#Site> a owl:Class .
+
+:HostImage a owl:Class ;
+    rdfs:subClassOf devopscore:Resource .
+
+:flavor a owl:ObjectProperty ;
+    rdfs:label "flavor"@en ;
+    rdfs:comment "A Virtual Server may have a flavor, which specifies the size of a virtual server that can be launched on a host"@en ;
+    rdfs:domain :VirtualServer ;
+    rdfs:range :HostFlavor .
+
+:runsOnHardware a owl:ObjectProperty ;
+    rdfs:label "runs on hardware"@en ;
+    rdfs:comment "A Physical Server runs on a specific set of Server Hardware"@en ;
+    rdfs:domain :PhysicalServer ;
+    rdfs:range <http://w3id.org/devops-infra/hardware#ServerHardware> .
+
+noria:ProceduralElement a owl:Class ;
+    rdfs:label "ProceduralElement"@en ;
+    rdfs:comment "Abstract class for (predeﬁned/computed) operational process (a.k.a. *Procedural facet*)."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf noria:ManagedElement ;
+    vs:term_status "stable" ;
+    skos:example "Incident diagnosis procedure, cyber attack scenario, network route fail-over algorithm"@en .
+
+noria:ProductModel a owl:Class ;
+    rdfs:label "ProductModel" ;
+    rdfs:comment "The Product Model of some Resource as per the Manufacturer's naming."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf noria:StructuralProperty ;
+    vs:term_status "stable" .
+
+noria:elementDistinguishedName a owl:DatatypeProperty ;
+    rdfs:label "elementDistinguishedName"@en ;
+    rdfs:comment "The Distinguished Name of the Element Instance (i.e. unique identifier)."@en ;
+    rdfs:isDefinedBy noria: ;
+    vs:term_status "unstable" .
+
+noria:elementManagedBy a owl:ObjectProperty ;
+    rdfs:label "elementManagedBy" ;
+    rdfs:comment """The Agent or Owner of the Managed Element.
+
+Alignment:
+- *ORG*: the *elementManagedBy* property can range an `org:Organization` or `org:OrganizationalUnit` entity as the ORG data model defines these class as subClassOf `foaf:Agent` (see [org:Organization](https://www.w3.org/TR/vocab-org/#org:Organization)).
+"""@en ;
+    rdfs:domain noria:ManagedElement ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range foaf:Agent ;
+    vs:term_status "stable" ;
+    skos:changeNote "Introduced in v0.2." .
+
+noria:elementProperty a owl:ObjectProperty ;
+    rdfs:label "elementProperty"@en ;
+    rdfs:comment "An abstract representation of a relationship between some Element instance and some Property instance."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf seas:hasProperty ;
+    vs:term_status "unstable" .
+
+noria:eventRelatedParty a owl:ObjectProperty ;
+    rdfs:label "eventRelatedParty" ;
+    rdfs:comment "Party playing a role (stakeholders) in the life cycle of a given event instance or time-dependant entity."@en ;
+    rdfs:domain noria:DynamicElement ;
+    rdfs:isDefinedBy noria: ;
+    vs:term_status "unstable" .
+
+noria:functionalElementDistinguishedName a owl:DatatypeProperty ;
+    rdfs:label "functionalElementDistinguishedName"@en ;
+    rdfs:comment "The Distinguished Name of the Functional Element Instance (i.e. unique identifier)."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf noria:elementDistinguishedName ;
+    vs:term_status "unstable" .
+
+noria:networkLinkTerminationResource a owl:ObjectProperty ;
+    rdfs:label "networkLinkTerminationResource" ;
+    rdfs:comment "Link termination Resource, the Resource at some end fo the Network Link."@en ;
+    rdfs:domain noria:NetworkLink ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:Resource ;
+    rdfs:subPropertyOf seas:connectsSystem ;
+    vs:term_status "stable" .
+
+vmkg:AntiAffinityRule a owl:Class ;
+    rdfs:label "AntiAffinityRule"@en ;
+    rdfs:comment "A constraint specifying that a set of VMs must not share the same PhysicalServer (Variant 1: anti-affinity / redundancy)."@en .
+
+vmkg:serviceClass a owl:DatatypeProperty ;
+    rdfs:label "serviceClass"@en ;
+    rdfs:comment "Class of service of the VM: one of S1 (critical), S2 (standard), S3 (best-effort)."@en ;
+    rdfs:domain :VirtualServer ;
+    rdfs:range xsd:string .
+
+default1:DataCenterConnection a owl:Class ;
+    rdfs:label "Data Center Connection"@en ;
+    rdfs:comment "A Data Center Connection describes the details of connections that may be established to a data center, including the protocol used, bandwidth available, packet loss data and delay data."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                                owl:hasValue <http://w3id.org/devops-infra/kos/connection-type> ;
+                                owl:onProperty skos:inScheme ] ) ] ;
+            owl:onProperty default1:dataCenterConnectionType ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom default1:DataCenter ;
+            owl:onProperty default1:endInternetDataCenter ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom default1:DataCenter ;
+            owl:onProperty default1:startInternetDataCenter ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://w3id.org/devops-infra/network#bandwidth> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://w3id.org/devops-infra/network#delay> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://w3id.org/devops-infra/network#packetLoss> ],
+        devopscore:Resource .
+
+<http://w3id.org/devops-infra/hardware#ServerHardware> a owl:Class .
+
+noria:Locus a owl:Class ;
+    rdfs:label "Locus" ;
+    rdfs:comment """A uniquely identified space for Resources within a given Room.
+
+Alignment:
+- *BOT*:
+  - The relationship to the Locus of a Room is available with the `bot:containsZone` property.
+  - Approximating the geographical coordinates of a Locus is feasible through transitive inference over the `bot:hasZeroPoint` of the parent `bot:Site` (considering the GeoNames database this would to a `(bot:Site)=[bot:hasZeroPoint]=>(gn:Feature)` path towards `wgs84_pos:lat` or `wgs84_pos:long` values).
+- *ORG*: Note that, at instanciation time, `bot:Site` entities may also be `org:Site` (see https://www.w3.org/TR/vocab-org/#org:Site) in order to allow for an Organization (including teams, persons, manufacturers) to be localized (e.g. see `org:basedAt`), and hence allow for intervention distance/time calculus or threat calculus with respect to a given Locus.
+"""@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:seeAlso bot:Space ;
+    rdfs:subClassOf bot:Space ;
+    vs:term_status "stable" ;
+    skos:changeNote "Introduced in v0.2" ;
+    skos:example "Line:L, Column:6, in Room:Server room 314."@en,
+        "Ligne:L, Colonne:6, en Salle:SALLE STOCKAGE RESEAU 314."@fr .
+
+noria:OperationPlan a owl:Class ;
+    rdfs:label "OperationPlan" ;
+    rdfs:comment "An abstract class representing a formal set of operations to be carried out in a standardized/controlled way."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf folio:ControlMethod,
+        noria:ProceduralObject,
+        pep:Procedure ;
+    vs:term_status "unstable" ;
+    skos:changeNote """Changes in v0.2:
+- Adding rdfs:subClassOf folio:ControlMethod.
+""" ;
+    skos:example "A system upgrade procedure, a network traffic fail-over activation, the control method for qualifying some system fault."@en .
+
+noria:Service a owl:Class ;
+    rdfs:label "Service"@en ;
+    rdfs:comment """Service is an abstract base class for defining the Service hierarchy, i.e. the composition of assets (a.k.a. asset chain, service function chain) for providing a end-to-end data path or processing for some specific Customer or purpose.
+
+Usage notes:
+- The `noria:Service` is loosely defined as per the way to group underpinning assets. The typical usage is to assert `noria:ApplicationModule` entities as `seas:subSystemOf` a given `noria:Service`.
+- The network topology related to a given `noria:Service` is inferred from the set of resources, network interfaces and network links included in each Application that is part of the Service.
+  We remark here that, although deterministic, the data path granularity calculus for some communication session (e.g. a time-bounded IP/http query with its response) depends on the specificity of the resources included in `ApplicationModule` instances.
+  For example, the resulting granularity for a "national IP backbone infrastructure" application instance will correspond to the [routing domain](https://en.wikipedia.org/wiki/Routing_domain).
+
+Alignment:
+- *SEAS*: A `noria:Service` allows for grouping components, hence it is a subclass of `seas:System`.
+- *DevOps-Infra*:
+  - The `noria:Service` is a concrete instance of a set of deployment models, hence it relates to `devopsprod:ServiceInstance`.
+  - A `noria:Service.serviceType(<kos/service/type/CustomerFacingService>)` relates to the `devopsprod:BusinessProductInstance` concept.
+- *tmforum*:
+  - The `noria:Service` is equivalent to the `Service` object from the *[TMF 638 - Service Inventory](https://github.com/tmforum-apis/TMF638_ServiceInventory)* API.
+  - Using the `noria:serviceType` relates to asserting the `CustomerFacingService` or `ResourceFacingService` Service subclasses notions of the *TMF 638 - Service Inventory* API (i.e. as either being possibly visible and usable by a Customer or not).
+- *IETF*: Assuming a group *Service Functions* (SFs), the `noria:Service` concept relates to the *Service Function Chain (SFC)* definition from the [RFC 7665: SFC Architecture](https://www.rfc-editor.org/rfc/rfc7665) (see also [ITU-T X.1045](https://handle.itu.int/11.1002/1000/14043) for complementary SFC definition).
+"""@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:seeAlso <https://github.com/tmforum-apis/TMF638_ServiceInventory>,
+        <https://handle.itu.int/11.1002/1000/14043>,
+        <https://www.rfc-editor.org/rfc/rfc7665> ;
+    rdfs:subClassOf noria:FunctionalElement,
+        seas:System ;
+    owl:equivalentClass devopsprod:ServiceInstance ;
+    vs:term_status "unstable" ;
+    skos:changeNote """Changes in v0.2:
+- Further definition, notably with rdfs:seeAlso relationships.
+- Adding owl:equivalentClass devopsprod:ServiceInstance.
+""" ;
+    skos:example "End-to-end data path for some specific customer"@fr .
+
+noria:TroubleTicketNote a owl:Class ;
+    rdfs:label "TroubleTicketNote" ;
+    rdfs:comment """A trouble ticket note represents a record used for reporting and information sharing during the incident management process for a given Trouble Ticket.
+
+Alignment:
+- *DCMI*: from the DCMI Abstract Model perspective, a TroubleTicketNote is a described resource, hence DC terms apply:
+  - troubleTicketNoteDate <=> http://purl.org/dc/terms/created : The recording date of the TroubleTicketNote.
+  - troubleTicketNoteAuthor <=> http://purl.org/dc/terms/creator : The Author of the TroubleTicketNote.
+  - troubleTicketNoteText <=> http://purl.org/dc/terms/description : The content of the TroubleTicketNote.
+  - troubleTicketNoteForTicket <=> http://purl.org/dc/terms/isPartOf : The TroubleTicket this note is part of.
+  - troubleTicketNoteCorrelatedNotifications <=> http://purl.org/dc/terms/relation : EventRecord(s) instances or identifiers that are considered to be correlated to this TroubleTicketNote.
+- *BBO*: a TroubleTicketNote is a DocumentResource in the sense that it is the result of the Incident Management process and can be used as an input for another activity. From the BPMN 2.0 perspective, a TroubleTicketNote is a DataObject.
+- *PEP*: a TroubleTicketNote is a context for (potentially) many *CorrectiveMaintenanceAction* to occur; hence it relates to a `pep:ProcedureExecutionContainer`, which in turns enable to track the corresponding `EventRecord` through the `ldp:member` property.
+"""@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf noria:DynamicElement,
+        pep:ProcedureExecutionContainer,
+        BBO:DocumentResource ;
+    vs:term_status "stable" ;
+    skos:example """We shut interface ge-0-0-1 of Router1 in order to force route on Router2.
+2.6Gb traffic measured at 10:28.
+Customer has confirmed that the service is restored.""" .
+
+noria:structuralElementObservable a owl:ObjectProperty ;
+    rdfs:label "structuralElementObservable"@en ;
+    rdfs:comment "An abstract representation of a relationship between some StructuralElement instance and some StructuralObservable instance."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf noria:elementProperty ;
+    vs:term_status "unstable" .
+
+vmkg:QuarantineEvent a owl:Class ;
+    rdfs:label "QuarantineEvent"@en ;
+    rdfs:comment "An event triggered when an IDS flags a server as potentially compromised. Requires immediate evacuation of all Critical VMs from that server. Subclass of noria:DynamicElement."@en ;
+    rdfs:subClassOf noria:DynamicElement .
+
+:HostConfiguration a owl:Class ;
+    rdfs:label "Host Configuration"@en ;
+    rdfs:comment "General-purpose class to described the potential configuration of a host"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom :HostFlavor ;
+            owl:onProperty :flavor ],
+        devopscore:Resource .
+
+:HostFlavor a owl:Class ;
+    rdfs:label "Host Flavor"@en ;
+    rdfs:comment "A flavor defines the size of a virtual server that can be launched on a host. That is, it defines the available hardware configuration (compute, memory, storage capacity). An example is the m3.large.8 flavor"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onDataRange xsd:float ;
+            owl:onProperty :memory ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onDataRange xsd:string ;
+            owl:onProperty :networkPerformance ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onDataRange xsd:int ;
+            owl:onProperty :numberCPUs ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onDataRange xsd:string ;
+            owl:onProperty :processorArchitecture ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onDataRange xsd:string ;
+            owl:onProperty :storageCapacity ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        devopscore:Resource .
+
+noria:FunctionalElement a owl:Class ;
+    rdfs:label "FunctionalElement"@en ;
+    rdfs:comment "Abstract class for services and broadcasting zones above the *Structural* facet (a.k.a. *Functional facet*)."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf noria:ManagedElement ;
+    vs:term_status "stable" .
+
+noria:sitePrincipalAddress a owl:DatatypeProperty ;
+    rdfs:label "sitePrincipalAddress" ;
+    rdfs:comment "Street address of a Site."@en ;
+    rdfs:domain bot:Site ;
+    rdfs:isDefinedBy noria: ;
+    vs:term_status "unstable" ;
+    skos:changeNote "Change in v0.2: rdfs:range moved from noria:Site to bot:Site." .
+
+vmkg:CVE a owl:Class ;
+    rdfs:label "CVE"@en ;
+    rdfs:comment "A Common Vulnerabilities and Exposures entry, annotated with a CVSS risk score and linked to the OperatingSystem(s) it affects."@en ;
+    rdfs:subClassOf uco-vuln:Vulnerability .
+
+vmkg:MigrationPlan a owl:Class ;
+    rdfs:label "MigrationPlan"@en ;
+    rdfs:comment "A computed plan for migrating a set of VMs from a source Placement (Pt) to a target Placement (Pt+1), maximising the Hamming distance between them subject to a memory migration budget (Moving Target Defense, Variant 3)."@en ;
+    rdfs:subClassOf noria:ProceduralElement .
+
+vmkg:NetworkLink a owl:Class ;
+    rdfs:label "NetworkLink"@en ;
+    rdfs:comment "A logical or physical network link interconnecting two DataCenters or servers, characterised by latency and bandwidth metrics."@en ;
+    rdfs:subClassOf noria:StructuralElement .
+
+vmkg:Placement a owl:Class ;
+    rdfs:label "Placement"@en ;
+    rdfs:comment "A reified assignment of a VirtualServer to a PhysicalServer at a given point in time, within a given PlacementScenario. Captures the result of a VM placement OR algorithm run."@en ;
+    rdfs:subClassOf noria:ProceduralElement .
+
+default1:Location a owl:Class ;
+    rdfs:label "Location"@en ;
+    rdfs:comment "A Location where a Data Center is placed. This may be substituted in the future by an equivalent class from a general ontology, such as schema.org"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty default1:city ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty default1:region ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty default1:timezone ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:double ;
+            owl:onProperty wgs84_pos:lat ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:double ;
+            owl:onProperty wgs84_pos:long ],
+        devopscore:Resource .
+
+:Account a owl:Class ;
+    rdfs:label "Account"@en ;
+    rdfs:comment "An account in a server"@en .
+
+noria:ManagedElement a owl:Class ;
+    rdfs:label "ManagedElement"@en ;
+    rdfs:comment "Top abstract class of NORIA Cyber/Physical concepts for describing, managing and analyzing ICT systems."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf seas:FeatureOfInterest ;
+    vs:term_status "stable" .
+
+noria:StructuralElement a owl:Class ;
+    rdfs:label "StructuralElement"@en ;
+    rdfs:comment "Abstract class for physical/logical ICT systems's assets and relations (a.k.a. *Structural facet*)."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf noria:ManagedElement,
+        seas:System ;
+    vs:term_status "stable" ;
+    skos:example "router xxx, virtual machine yyy, link zzz entities; is_a, connected_to or part_of properties"@en .
+
+noria:applicationModuleRelatedParty a owl:ObjectProperty ;
+    rdfs:label "applicationModuleRelatedParty" ;
+    rdfs:comment "Generic property for linking a party playing a role in the management of the Application Module."@en ;
+    rdfs:domain noria:ApplicationModule ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf noria:elementManagedBy ;
+    vs:term_status "unstable" ;
+    skos:changeNote """Changes in v0.2:
+- Adding rdfs:subPropertyOf noria:elementManagedBy.""" .
+
+noria:eventRelatedElement a owl:ObjectProperty ;
+    rdfs:label "eventRelatedElement" ;
+    rdfs:comment "The structural or functional element instance some event or time-dependant entity is related with."@en ;
+    rdfs:domain noria:DynamicElement ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:range noria:FunctionalElement,
+        noria:StructuralElement ;
+    vs:term_status "unstable" .
+
+vmkg:OperatingSystem a owl:Class ;
+    rdfs:label "OperatingSystem"@en ;
+    rdfs:comment "An operating system installed on a server. Modelled as a class (rather than a literal) so that CVE vulnerabilities can be linked directly to OS instances."@en .
+
+vmkg:PlacementScenario a owl:Class ;
+    rdfs:label "PlacementScenario"@en ;
+    rdfs:comment "A named scenario grouping a set of Placement instances. Enables what-if comparison between the nominal placement and variants (e.g. anti-affinity, splitting, MTD)."@en .
+
+noria:structuralElementObservableData a owl:DatatypeProperty ;
+    rdfs:label "structuralElementObservableData"@en ;
+    rdfs:comment "An abstract representation of a relationship between some StructuralElement instance and some literal data."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subPropertyOf noria:elementProperty ;
+    vs:term_status "unstable" .
+
+noria:NetworkLink a owl:Class ;
+    rdfs:label "NetworkLink" ;
+    rdfs:comment """A physical or logical Link between Resources.
+
+Usage notes:
+- The organizational unit in charge of the Network Link (i.e. the Support team or Owner of the Network Link) can be set with the `noria:resourceManagedBy` property.
+"""@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf noria:StructuralElement,
+        seas:CommunicationConnection ;
+    vs:term_status "stable" ;
+    skos:example "Optical fiber, L2TP connection, etc."@en .
+
+noria:DynamicElement a owl:Class ;
+    rdfs:label "DynamicElement"@en ;
+    rdfs:comment "Abstract class for time-related entities and their potential chaining (a.k.a. *Dynamic facet*)."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf noria:ManagedElement ;
+    vs:term_status "stable" ;
+    skos:example "An alarm with happens_on or followed_by properties" .
+
+devopscore:Resource a owl:Class .
+
+noria:ApplicationModule a owl:Class ;
+    rdfs:label "ApplicationModule" ;
+    rdfs:comment "A specific and managed instance of an Application."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf noria:FunctionalElement,
+        seas:System ;
+    skos:example """- Development instance of the RLOGS (Centralization of real time logs) Application.
+- B2B instance of the DMZ VoIP (shared management zone / platform for Voice over IP services) Application.""" .
+
+:Server a owl:Class ;
+    rdfs:label "Server"@en ;
+    rdfs:comment "This class represents all types of servers (physical and virtual)"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                                owl:hasValue <http://w3id.org/devops-infra/kos/status> ;
+                                owl:onProperty skos:inScheme ] ) ] ;
+            owl:onProperty devopscore:status ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom <http://w3id.org/devops-infra/network#SSHChannel> ;
+            owl:onProperty <http://w3id.org/devops-infra/network#offersSSHChannel> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                                owl:hasValue <http://w3id.org/devops-infra/kos/assignment-status> ;
+                                owl:onProperty skos:inScheme ] ) ] ;
+            owl:onProperty :assignmentStatus ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :Account ;
+            owl:onProperty :hasAccount ],
+        devopscore:Resource .
+
+noria:EventRecord a owl:Class ;
+    rdfs:label "EventRecord" ;
+    rdfs:comment """This managed object represents the information stored in the log as a result of receiving notifications or incoming event reports.
+
+In that sense it is an abstract object with basic properties (e.g. event type, logging time, provenance system, message) to interpret in the context of its properties and relationships.
+For example, an *EventRecord* instance `log1` originating from the managed resource `R1` and describing a network interface state change on the Resource is fetched from a syslog-ng platform `Mon1` (i.e. the originating management system).
+A related *EventRecord* instance `alarm1` with `noria:alarmSeverity = Critical` and originating managed resource `R1` is triggered by a Network Monitoring System `NMS1` (i.e. the originating management system) for presentation to the Technical Support Center.
+
+Considering possible combinations of properties' objects and values, a `noria:EventRecord` allows for describing:
+- both informational and alarm notifications (this rely on `skos:ConceptScheme` over the `dcterms:type` of the `noria:EventRecord`),
+- notifications that affect both the network infrastructure (e.g. network interface down), network applications/services (e.g. timeout, k-out-of-n) and the Operation Support System (OSS) itself (e.g. updating a `noria:TroubleTicketNote`),
+- notifications originating from both onboard signaling (e.g. [SNMP Trap](https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol)), probes (e.g. [NIDS](https://en.wikipedia.org/wiki/Intrusion_detection_system)), the monitoring system (e.g. threshold overrun, business rules) and inference engines (e.g. NORIA-AD).
+
+Alignment:
+- *DCMI*: from the DCMI Abstract Model perspective, a EventRecord is a described resource, hence DC terms apply:
+  - *logRecordId* <=> http://purl.org/dc/terms/identifier : Identifier of notification or log record, as defined by <https://www.itu.int/ITU-T/formal-language/itu-t/x/x721/1992/x721.html#-logRecordId>.
+  - *logInformation* <=> http://purl.org/dc/terms/description : Additional information describing the logged event, as defined by <https://www.itu.int/ITU-T/formal-language/itu-t/x/x721/1992/x721.html#-additionalInformation>.
+  - *logType* <=> http://purl.org/dc/terms/type : The Type of the Event (e.g. General Operation Alarm, State Change, etc.), as defined by the NORIA `kos/Notification/EventType` concept scheme.
+  - *alarmCorrelatedNotifications* <=> http://purl.org/dc/terms/relation : EventRecord instances or identifiers that are considered to be correlated to this EventRecord, as defined by <https://www.itu.int/ITU-T/formal-language/itu-t/x/x721/1992/x721.html#-correlatedNotifications>.
+  - *alarmOwner* <=> http://purl.org/dc/terms/mediator : The Support team member who acknowledged an Alarm Event Record.
+  - *alarmProbableCause* <=> http://purl.org/dc/terms/conformsTo : The asserted or inferred cause of the Alarm Event Record, as defined by the NORIA `kos/Notification/ProbableCause` and `kos/Notification/SecurityAlarmCause` concept schemes.
+    Asserting the Alarm cause is equivalent to directly connecting the Alarm, as a fault (issue, incident) artefact, to some phenomenon interpretation.
+    Inferring the Alarm cause is equivalent to guessing the phenomenon origin through Root Cause Analysis (RCA) or some probabilistic approach.
+- *BBO*: an EventRecord is a `BBO:DocumentResource` in the sense that it is the result of the Event Management process and can be used as an input for another activity. From the BPMN 2.0 perspective, an EventRecord is a `DataObject`.
+- *PEP*: an EventRecord is an artefact of the realization of a `pep:Procedure`, hence it is a specialization of a `pep:ProcedureExecution` for the NORIA context.
+- *SLOGERT*: an EventRecord is equivalent to a `log:Event`.
+"""@en ;
+    rdfs:isDefinedBy noria:,
+        <https://www.itu.int/ITU-T/formal-language/itu-t/x/x721/1992/x721.html#-eventLogRecord>,
+        <https://www.itu.int/rec/T-REC-X.733-199202-I/> ;
+    rdfs:subClassOf observable:EventRecord,
+        noria:DynamicElement,
+        pep:ProcedureExecution,
+        log:Event,
+        BBO:DocumentResource ;
+    vs:term_status "stable" ;
+    skos:changeNote """Changes in v0.2:
+- EventRecord introduced, replacing noria:EventLog.
+- Removing many related properties to the benefit of direct instanciation with dcterms properties.
+- Adding rdfs:subClassOf BBO:DocumentResource.
+- Adding rdfs:subClassOf pep:ProcedureExecution.
+- Adding rdfs:subClassOf log:Event.
+""" ;
+    skos:example """- A network router event with
+  loggingTime=`2022-01-01T17:12:00,259Z` and
+  logText=`LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0/1, changed state to up`.
+- A configuration change event on network router with
+  pep:hasCommand='no shutdown' and
+  logText='SYS-5-CONFIG_I: Configured from console by vty2 (10.34.195.36)'
+  and logOriginatingManagedObject=<object/NE_R1>.
+"""@en .
+
+:PhysicalServer a owl:Class ;
+    rdfs:label "Physical Server"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :runsOnHardware ;
+            owl:someValuesFrom <http://w3id.org/devops-infra/hardware#ServerHardware> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom <http://w3id.org/devops-infra/hardware#NetworkCard> ;
+            owl:onProperty <http://w3id.org/devops-infra/hardware#networkCard> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom <http://w3id.org/devops-infra/hardware#Disk> ;
+            owl:onProperty :containsDisk ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                                owl:hasValue <http://w3id.org/devops-infra/kos/physical-server-status> ;
+                                owl:onProperty skos:inScheme ] ) ] ;
+            owl:onProperty :physicalServerStatus ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom <http://w3id.org/devops-infra/hardware#ServerHardware> ;
+            owl:onProperty :runsOnHardware ],
+        :Server ;
+    owl:disjointWith :VirtualServer .
+
+noria:Application a owl:Class ;
+    rdfs:label "Application" ;
+    rdfs:comment "An abstract system based on data processing and presentation."@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf observable:Application,
+        noria:FunctionalElement,
+        seas:System ;
+    vs:term_status "stable" ;
+    skos:example """- RLOGS: Centralization of real time logs.
+- DMZ VoIP: shared management zone / platform for Voice over IP services.""" .
+
+noria:NetworkInterface a owl:Class ;
+    rdfs:label "NetworkInterface" ;
+    rdfs:comment """A Network Interface of some Resource (e.g. server, router, virtual routing and forwarding (VRF) instance), and of some type (e.g. physical, virtual).
+
+Usage notes:
+- The name of the Network Interface (aka. networkInterfaceName, such as `ge-0/0/0.3013` or `ae52.3028`) can be set with the `rdfs:label` property.
+"""@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf observable:NetworkInterface,
+        noria:StructuralElement,
+        seas:CommunicationConnectionPoint ;
+    vs:term_status "stable" ;
+    skos:changeNote """Changes in v0.2:
+- Adding rdfs:subClassOf observable:NetworkInterface.
+""" .
+
+:VirtualServer a owl:Class ;
+    rdfs:label "VirtualServer"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :hostConfiguration ;
+            owl:someValuesFrom :HostConfiguration ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                                owl:hasValue <http://w3id.org/devops-infra/kos/charge-mode> ;
+                                owl:onProperty skos:inScheme ] ) ] ;
+            owl:onProperty :chargeMode ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                                owl:hasValue <http://w3id.org/devops-infra/kos/creation-type> ;
+                                owl:onProperty skos:inScheme ] ) ] ;
+            owl:onProperty :creationType ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :HostFlavor ;
+            owl:onProperty :flavor ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :HostImage ;
+            owl:onProperty :hostImage ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                                owl:hasValue <http://w3id.org/devops-infra/kos/virtual-server-status> ;
+                                owl:onProperty skos:inScheme ] ) ] ;
+            owl:onProperty :virtualServerStatus ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty :vmConfPath ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty :vmFile ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty :vmImgPath ],
+        :Server,
+        vmkg:_sc_restriction .
+
+noria:ChangeRequest a owl:Class ;
+    rdfs:label "ChangeRequest" ;
+    rdfs:comment """A Change Request represents a record used for reporting and managing change activities on services and resources. It is a key artefact to the Change Management process. Change Management process is to respond to the customer’s changing business requirements while maximizing value and reducing incidents, disruption and network.
+
+Alignment:
+- *DCMI*: from the DCMI Abstract Model perspective, a ChangeRequest is a described resource, hence DC terms apply:
+  - changeRequestId <=> http://purl.org/dc/terms/identifier : Identifier of the ChangeRequest.
+  - changeRequestCreationDateTime <=> http://purl.org/dc/terms/created : The Date and time on which the ChangeRequest was created in the system.
+  - changeRequestLastUpdate <=> http://purl.org/dc/terms/modified : The date and time on which the ChangeRequest was last updated.
+  - changeRequestDescription <=> http://purl.org/dc/terms/description : Extended description of the change to be made.
+  - changeRequestNote <=> http://purl.org/dc/terms/hasPart : A list of customer or internal comments.
+  - changeRequestAttachment <=> http://purl.org/dc/terms/hasPart : DocumentAttachment(s) that are associated to the ChangeRequest.
+  - changeRequestDuration <=> http://purl.org/dc/terms/extent (optional)
+  - changeRequestRelatedParty <=> http://purl.org/dc/terms/contributor : Party playing a role in the ChangeRequest, whether it be an unqualified role (i.e. direct usage of dcterms:contributor) or a qualified role (i.e. sub-properties such as noria:changeRequestInitiatorParty).
+  - changeRequestCorrelatedNotifications <=> http://purl.org/dc/terms/relation : EventRecord(s) instances or identifiers that are considered to be correlated to this ChangeRequest.
+- *PEP*: a ChangeRequest is a context for (potentially) many *ChangeAction* to occur; hence it relates to a `pep:ProcedureExecutionContainer`.
+- *BBO*: a ChangeRequest is a DocumentResource in the sense that it is the result of the Change Management process and can be used as an input for another activity. From the BPMN 2.0 perspective, a ChangeRequest is a DataObject.
+"""@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:subClassOf noria:DynamicElement,
+        pep:ProcedureExecutionContainer,
+        BBO:DocumentResource ;
+    owl:disjointWith noria:TroubleTicket ;
+    vs:term_status "stable" .
+
+noria:Resource a owl:Class ;
+    rdfs:label "Resource" ;
+    rdfs:comment """General resource record of the Communication Device kind from the logistics park. It is a managed entity that can be either Physical or Virtual.
+
+Alignment:
+- *SEAS*: Whenever a Resource individual is an assembly of other resources (e.g. a server rack) or is part of an assembly (e.g. a server blade), the Resource individual can also be declared as a `seas:System` in order to benefit of the `seas:subSystemOf` relation.
+  For example, Resources may be grouped in some `noria:Service` class for providing both an end-to-end analysis of the data path (i.e. Communication Devices + Connections) and an abstract object linked to some end user (e.g. Customer).
+- *BOT*: A `noria:Resource` is a sub-class of `bot:Element` for setting instances in the context of a physical environment (e.g. in a building).
+- *SLOGERT*: A `noria:Resource` is equivalent to a `log:Host`.
+- *UCO*: A `noria:Resource` is equivalent to an UCO's observable `Device`.
+"""@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:seeAlso <https://w3id.org/noria/kos/Resource/> ;
+    rdfs:subClassOf observable:Device,
+        bot:Element,
+        noria:StructuralElement,
+        seas:CommunicationDevice,
+        seas:System,
+        log:Host ;
+    vs:term_status "stable" ;
+    skos:altLabel "ICT resource."@en,
+        "Elément structurant informatique et télécoms."@fr ;
+    skos:changeNote """Changes in v0.2:
+- Adding rdfs:subClassOf bot:Element.
+- Adding rdfs:subClassOf observable:Device.
+- Adding rdfs:subClassOf log:Host.
+""" .
+
+default1:DataCenter a owl:Class ;
+    rdfs:label "Data Center"@en ;
+    rdfs:comment "A Data Center is a facility that centralizes an organization's shared IT operations and equipment for the purposes of storing, processing, and disseminating data and applications. Because they house an organization's most critical and proprietary assets, data centers are vital to the continuity of daily operations."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom default1:DataCenterConnection ;
+            owl:onProperty default1:allowsConnectionVia ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                                owl:hasValue <http://w3id.org/devops-infra/kos/data-center-type> ;
+                                owl:onProperty skos:inScheme ] ) ] ;
+            owl:onProperty default1:dataCenterType ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( devopscore:Resource devopscore:ResourceGroup ) ] ;
+            owl:onProperty default1:hosts ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom default1:Location ;
+            owl:onProperty default1:locatedIn ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom <http://w3id.org/devops-infra/organisation#Site> ;
+            owl:onProperty default1:locatedInSite ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom <http://w3id.org/devops-infra/network#IPAddress> ;
+            owl:onProperty default1:offersIPAddress ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom <http://w3id.org/devops-infra/network#IPNetwork> ;
+            owl:onProperty default1:offersIPNetwork ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom <http://w3id.org/devops-infra/network#NetworkSegment> ;
+            owl:onProperty default1:offersNetworkSegment ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom <http://w3id.org/devops-infra/network#SSHChannel> ;
+            owl:onProperty <http://w3id.org/devops-infra/network#offersSSHChannel> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty default1:cloudAvailabilityZone ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty default1:cloudRegion ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty default1:hostPrefix ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty default1:linuxPrimaryDataCenterIP ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty default1:managementIP ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty default1:networkServiceProviderIP ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty default1:networkTimeProtocolIP ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty default1:primaryDataCenterHostname ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty default1:primaryDataCenterIP ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty default1:vendorAvailabilityZone ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty default1:vendorRegion ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty default1:windowsPrimaryDataCenterIP ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://w3id.org/devops-infra/network#bandwidth> ],
+        devopscore:Resource .
+
+noria:TroubleTicket a owl:Class ;
+    rdfs:label "TroubleTicket" ;
+    rdfs:comment """A trouble ticket represents a record used for reporting and managing the resolution of resource problems. Main trouble ticket attributes are its description, severity, type, priority, related dates (created, target resolution, resolution, etc.), state and related information (change reason, change date), related parties (originator, owner, pilot), notes, trouble causes and impacts.
+
+Alignment:
+- *DCMI*: from the DCMI Abstract Model perspective, a TroubleTicket is a described resource, hence DC terms apply:
+  - troubleTicketId <=> http://purl.org/dc/terms/identifier : Identifier of the trouble ticket.
+  - troubleTicketCreationDateTime <=> http://purl.org/dc/terms/created : The Date on which the TroubleTicket was created in the ticketing system.
+  - troubleTicketLastUpdate <=> http://purl.org/dc/terms/modified : The date and time that the TroubleTicket was last updated.
+  - troubleTicketName <=> http://purl.org/dc/terms/title : Name of the TroubleTicket, typically a short description provided by the user that create the ticket or complementary data
+  - troubleTicketDescription <=> http://purl.org/dc/terms/description : Extended description of the trouble or issue.
+  - troubleTicketNote <=> http://purl.org/dc/terms/hasPart : The TroubleTicketNote(s) that are associated to the TroubleTicket.
+  - troubleTicketAttachment <=> http://purl.org/dc/terms/hasPart : The DocumentAttachment(s) that are associated to the TroubleTicket.
+  - troubleTicketRelationshipParentOf <=> http://purl.org/dc/terms/hasPart : The TroubleTicket(s) this ticket is parent of (TicketRelationship).
+  - troubleTicketRelationshipChildOf <=> http://purl.org/dc/terms/isPartOf : The TroubleTicket this ticket is the child of (TicketRelationship).
+  - troubleTicketDuration <=> http://purl.org/dc/terms/extent (optional) : The overall duration of the incident management process, typically in ISO 8601 duration format. Can be useful for computing Mean Time To Repair (MTTR) values for a given `problemCategory`.
+  - troubleTicketCorrelatedNotifications <=> http://purl.org/dc/terms/relation : EventRecord(s) instances or identifiers that are considered to be correlated to this TroubleTicket/TroubleTicketNote.
+- *BBO*: a TroubleTicket is a DocumentResource in the sense that it is the result of the Incident Management process and can be used as an input for another activity. From the BPMN 2.0 perspective, a TroubleTicket is a DataObject.
+- *PEP*: a TroubleTicket is a context for (potentially) many *CorrectiveMaintenanceAction* to occur; hence it relates to a `pep:ProcedureExecutionContainer`, which in turns enable to track the corresponding `EventRecord` through the `ldp:member` property.
+    """@en ;
+    rdfs:isDefinedBy noria: ;
+    rdfs:seeAlso <https://wiki.en.it-processmaps.com/index.php/Incident_Management>,
+        <https://www.dublincore.org/specifications/dublin-core/abstract-model/>,
+        <https://www.omg.org/spec/BPMN/2.0/PDF#G11.91167> ;
+    rdfs:subClassOf noria:DynamicElement,
+        pep:ProcedureExecutionContainer,
+        BBO:DocumentResource ;
+    owl:disjointWith noria:ChangeRequest ;
+    vs:term_status "stable" .
+
+noria: a voaf:Vocabulary,
+        owl:Ontology ;
+    dcterms:creator "Lionel Tailhardat (https://orcid.org/0000-0001-5887-899X)",
+        "Raphaël Troncy (https://orcid.org/0000-0003-0457-1436)",
+        "Yoan Chabot (https://orcid.org/0000-0001-5639-1504)" ;
+    dcterms:description """The NORIA-O project is a data model for IT networks, events and operations information.
+The ontology is developed using web technologies (e.g. RDF, OWL, SKOS) and is intended as a structure for realizing an IT Service Management (ITSM) Knowledge Graph (KG) for Anomaly Detection (AD) and Risk Management applications.
+The model has been developed in collaboration with operational teams, and in connection with third parties linked vocabularies.
+
+Alignment with third parties vocabularies is implemented on a per class or per property basis when relevant (e.g. with `rdfs:subClassOf`, `owl:equivalentClass`).
+Directions for direct instanciation of these vocabularies are provided for cases where implementing a class/property alignment is redundant.
+Alignment holds for the following vocabulary releases:
+- [BBO](https://hal.archives-ouvertes.fr/hal-02365012/) 1.0.0
+- [BOT](https://w3id.org/bot/) 0.3.2
+- [DevOps-Infra](https://oeg-upm.github.io/devops-infra/) 1.0.0
+- [FOLIO](https://github.com/IBCNServices/Folio-Ontology) 1.0.0
+- [ORG](https://www.w3.org/TR/vocab-org/) 0.8
+- [PEP](https://w3id.org/pep/) 1.1
+- [SEAS](https://w3id.org/seas/) 1.1
+- [SLOGERT](https://sepses.ifs.tuwien.ac.at/ns/log/index-en.html) 1.1.0
+- [UCO](https://github.com/ucoProject/uco) Release-0.8.0
+"""@en ;
+    dcterms:issued "2022-05-10"^^xsd:date ;
+    dcterms:license <https://spdx.org/licenses/BSD-4-Clause> ;
+    dcterms:modified "2024-03-15"^^xsd:date ;
+    dcterms:publisher <https://www.orange.com/> ;
+    dcterms:title "The NORIA Ontology"@en ;
+    bibo:status <http://purl.org/ontology/bibo/status/accepted> ;
+    vann:preferredNamespacePrefix "noria" ;
+    vann:preferredNamespaceUri "https://w3id.org/noria/ontology/" ;
+    rdfs:seeAlso <https://w3id.org/noria/doc/> ;
+    owl:priorVersion noria:noria-0.2 ;
+    owl:versionIRI noria:noria-0.3 ;
+    owl:versionInfo "v0.3" ;
+    skos:changeNote """Changes in v0.3:
+
+- Changed the ontology architecture from micro-architecture to single file.
+- Removed owl:imports for NORIA foundations.
+
+2024-03-15:
+
+- Changed bibo:status
+"""@en ;
+    foaf:depiction <https://github.com/Orange-OpenSource/noria-ontology/raw/master/dataset/noria-0.2/noria-ontology-UC.png> .
+
